@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Anatomy of an AI Agent · Agentic Development</title>
+  <style>/* CSS */</style>
+</head>
+<body>
+  <div hidden aria-hidden="true"><!-- ICONS --></div>
+  <div class="deck">
+    <header>
+      <div class="brand"><svg class="icon"><use href="#i-Box"/></svg>Agentic Development</div>
+      <nav aria-label="Presentation tools">
+        <button data-command="recap" id="mode" title="Read the recap (R)" aria-label="Read the recap" aria-pressed="false">
+          <svg class="icon"><use href="#i-BookOpen"/></svg><span>Recap</span>
+        </button>
+        <button data-command="overview" title="Slide overview (O)" aria-label="Slide overview" aria-haspopup="dialog">
+          <svg class="icon"><use href="#i-LayoutGrid"/></svg><span>Overview</span>
+        </button>
+        <button data-command="notes" title="Speaker notes (N)" aria-label="Speaker notes" aria-haspopup="dialog">
+          <svg class="icon"><use href="#i-NotebookText"/></svg><span>Notes</span>
+        </button>
+        <button data-command="fullscreen" id="fullscreen" title="Full screen (F)" aria-label="Full screen">
+          <svg class="icon"><use href="#i-Maximize"/></svg>
+        </button>
+      </nav>
+    </header>
+    <main id="stage" tabindex="-1" aria-label="Presentation" aria-roledescription="slide show">
+      <div id="copy"></div>
+      <div id="viewport"><!-- WORLD --><div id="component-key" aria-label="Agent components"></div></div>
+      <div id="examples" aria-label="Product examples"></div>
+    </main>
+    <footer>
+      <div class="position">
+        <span class="counter"><b id="page-number"></b> <span>/</span> <span id="total"></span></span>
+        <div id="progress" role="group" aria-label="Go to slide"></div>
+      </div>
+      <div class="paging">
+        <button id="again" data-command="restart" hidden><svg class="icon"><use href="#i-RotateCcw"/></svg>Replay</button>
+        <button class="arrow" data-command="prev" title="Previous slide (←)" aria-label="Previous slide">
+          <svg class="icon"><use href="#i-ArrowLeft"/></svg>
+        </button>
+        <button class="arrow" data-command="next" title="Next slide (→)" aria-label="Next slide">
+          <svg class="icon"><use href="#i-ArrowRight"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+  <dialog id="overview" aria-labelledby="overview-title">
+    <div class="dialog-body">
+      <div class="dialog-heading">
+        <h2 id="overview-title">Slide overview</h2>
+        <button class="close" aria-label="Close overview" data-command="close"><svg class="icon"><use href="#i-X"/></svg></button>
+      </div>
+      <ol id="contents"></ol>
+      <p class="hint">Use the arrow keys to navigate, N for notes and Esc to close.</p>
+    </div>
+  </dialog>
+  <dialog id="example-info" aria-labelledby="example-title">
+    <div class="dialog-body">
+      <div class="dialog-heading">
+        <h2 id="example-title"></h2>
+        <button class="close" aria-label="Close example" data-command="close"><svg class="icon"><use href="#i-X"/></svg></button>
+      </div>
+      <div id="example-detail"></div>
+    </div>
+  </dialog>
+  <dialog id="notes" aria-labelledby="notes-title">
+    <div class="dialog-body">
+      <div class="dialog-heading">
+        <h2 id="notes-title">Speaker notes</h2>
+        <button class="close" aria-label="Close notes" data-command="close"><svg class="icon"><use href="#i-X"/></svg></button>
+      </div>
+      <div id="script"></div>
+      <div class="note-nav">
+        <button data-command="prev"><svg class="icon"><use href="#i-ArrowLeft"/></svg>Previous</button>
+        <button data-command="next">Next<svg class="icon"><use href="#i-ArrowRight"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <div class="sr-only" aria-live="polite" id="announce"></div>
+  <script>
+  "use strict";
+  /* CONTENT */
+  /* SCRIPT */
+  </script>
+</body>
+</html>

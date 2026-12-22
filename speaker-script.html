@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy of an AI agent · Speaker script</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:2em 5vw 6em;max-width:51em;color:#14294c;font:clamp(17px,1.5vw,22px)/1.52 system-ui,sans-serif}
+header{margin-bottom:2em}
+header p,.cue{font-size:.88em;color:#425675}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.15;margin:.4em 0}
+h1{font-size:2em}
+h2{font-size:1.6em}
+h3{font-size:1.14em}
+b,time{font-size:.85em;font-weight:650;letter-spacing:.015em;color:#204eb9;font-variant-numeric:tabular-nums}
+p{margin:.75em 0}
+section{padding:1.2em 0;border-top:2px solid #cddbf6}
+article{margin-top:1.5em}
+.cue{padding-left:.88em;border-left:3px solid #7798f8}
+button{color:#204eb9;float:right;background:none;border:1px solid #bac9e5;padding:.5em .9em;border-radius:.5em;font:inherit;font-size:.8em;cursor:pointer}
+@media print{
+ @page{margin:13mm 15mm}
+ body{padding:0;max-width:none;font:11.25pt/1.24 Arial,sans-serif}
+ button{display:none}
+ header{margin-bottom:.75em}
+ h1{font-size:1.6em}
+ h2{font-size:1.36em}
+ h3{font-size:1.09em}
+ section{padding:.75em 0}
+ article{margin-top:.55em}
+ p{margin:.37em 0}
+ .cue{font-size:.9em}
+ section:nth-child(3),section:nth-child(5),section:nth-child(7),section:nth-child(8){break-before:page}
+ article,p{break-inside:avoid}
+}
+</style></head><body>
+<header><button onclick="window.print()">Print</button><b>Speaker script · 12 minutes</b>
+<h1>Anatomy of an AI agent</h1>
+<p>Open index.html on the presentation screen. Keep this script on a separate device or print it. The italic lines are stage directions. The times are rehearsal targets.</p><p>Begin on slide 1. Click, press Space or use the right arrow to advance. Slide 7 opens on the ticket. Advance five more times to reach the handoff, then once for the closing slide. Keep Notes closed while presenting because the audience can see them.</p></header>
+<main>
+<section><b>Slide 1 of 8 · 0:00–1:00</b>
+<h2>Anatomy of an AI agent</h2><p class="cue"><em>Begin on the brain. Read the customer’s words aloud.</em></p>
+<p>“I can sign in when I type my email address. When I paste the very same address, the app says it’s wrong.”</p>
+<p>Your support team gets that message on Monday. How far would you trust an AI agent to go? Investigate the problem? Change the code? Release the fix to customers?</p>
+<p class="cue"><em>Pause for three seconds.</em></p>
+<p>An AI agent can choose a step, use a tool and change course based on the result. In software development, that could mean revising a fix after a failed test.</p>
+<p>We’ll ask the agent to prepare a tested fix for review. We’ll buy a coding tool, rent computing capacity and decide what to build ourselves. One subscription may cover several of those choices.</p>
+</section>
+<section><b>Slide 2 of 8 · 1:00–2:30</b>
+<h2>The brain</h2><p class="cue"><em>Point to the animals as you compare the three jobs. Keep the examples separate from the cost comparison.</em></p>
+<p>The brain is a large language model, or LLM. Give it that customer’s message and it might suggest looking for an extra space in the pasted address. That’s a promising guess. We still need a way to check it.</p>
+<p>How much thinking do we want to pay for? Imagine a hundred messages like this in the support queue. The rat represents a small, fast model that could sort them by topic. The cat might write a test for this particular bug. The monkey represents a more expensive option we might try when the cause is hard to trace.</p>
+<p>The dollar signs are illustrative. The animals don’t correspond to the three suppliers below.</p>
+<p>When our coding tool supports several models, we can swap the brain without replacing the rest of the worker. I’d give two candidates the same set of past tickets and see how many fixes an engineer accepts. A cheaper model can cost more per fix if an engineer spends half an hour correcting each result.</p>
+</section>
+<section><b>Slide 3 of 8 · 2:30–4:00</b>
+<h2>The body</h2><p class="cue"><em>Trace the path from the brain to “Run tests” and back.</em></p>
+<p>Imagine hiring someone who can tell you exactly which test to run, but has no way to run it. That’s where we are with the model on its own.</p>
+<p>Now we give our worker eyes and hands. One tool reads a file. Another edits it. A third runs a test. The nervous system that coordinates them is called the harness.</p>
+<p>Here’s one round trip. The model asks to run the login test. The harness checks that the action is allowed, calls the tool and returns the result to the model. If the test fails, the model can use that evidence to choose a different next step.</p>
+<p>We can buy a coding agent such as GitHub Copilot that already includes a harness. I’d build a custom harness only if the products we tried were missing an essential step or control, and the benefit justified maintaining it ourselves.</p>
+<p>Where can we let it work?</p>
+</section>
+<section><b>Slide 4 of 8 · 4:00–5:30</b>
+<h2>We rent the office</h2><p class="cue"><em>Let the room appear. Point to the monitor when you introduce the tools.</em></p>
+<p>If one new colleague joined your team, would you commission a new office building? For this pilot, we rent the office.</p>
+<p>The office is the execution environment. Here it’s a GitHub Copilot cloud sandbox, a separate workspace where the agent can edit a copy of the code and run tests. The provider looks after the computers. Our team decides what goes in the room.</p>
+<p>For this login problem, we’ll give it the application code, a test account and a way to run the login checks. It can do the job without access to real customer records.</p>
+<p>Watch the monitor as we go. It lets us see which tool is in use and what comes back. The software can receive those results directly.</p>
+<p>If we already operate a suitable internal platform, we could run the workspace there. The business question is who will keep it running, and what that will cost.</p>
+<p>There’s still something missing from the desk. Where does the work come from?</p>
+</section>
+<section><b>Slide 5 of 8 · 5:30–6:30</b>
+<h2>Connected tools</h2><p class="cue"><em>Follow the connection from Jira through the blue MCP box to the monitor.</em></p>
+<p>Our support team keeps bug reports in Jira. How can the agent read the ticket without someone copying it over?</p>
+<p>The blue box stands for the Model Context Protocol, or MCP. It’s a common way for the agent to ask a connected system for information or an action. Here an MCP server offers a tool to look up a Jira ticket. There’s the report on our monitor.</p>
+<p>The other names on the wall show possible connections. Each one needs its own access rules. We can reuse an existing connector for GitHub. If a vital system exists only inside our company, that might be the one connector worth building.</p>
+<p>Who decides which doors this worker can open?</p>
+</section>
+<section><b>Slide 6 of 8 · 6:30–8:00</b>
+<h2>Handbook and badge</h2><p class="cue"><em>Point to the handbook, then the ID badge. Say “agents dot M D” for AGENTS.md.</em></p>
+<p>On day one, we give our worker two things. The handbook says how we do the job. The badge controls what the worker is allowed to do.</p>
+<p>In our project, the handbook includes a file called AGENTS.md. It says both login tests must pass before review. A skill adds a reusable procedure. It might tell the agent how to set up a test account, run the checks and capture the results.</p>
+<p>What happens if the agent skips a step?</p>
+<p class="cue"><em>Pause. Point back to the badge.</em></p>
+<p>The badge lets the agent propose a change. We configure GitHub to block that change from reaching the main codebase until the required checks pass and an engineer approves it. That safeguard still works even if the agent misses a line in the handbook.</p>
+<p>That’s work our team owns even when we buy the software. Let’s see how those choices play out with our customer’s login problem.</p>
+</section>
+<section><b>Slide 7 of 8 · 8:00–10:30</b>
+<h2>Fix the login bug</h2>
+<article><b>Step 1 · 8:00–8:25</b>
+<h3>Read the ticket</h3><p class="cue"><em>Entering slide 7 shows this first view. Let the monitor come into focus.</em></p>
+<p>This is a simulation. The agent has retrieved the Jira report. Remember the clue? Typing works. Pasting fails. Could the customer have picked up an extra space when copying the address? The agent now has a theory to test.</p></article><article><b>Step 2 · 8:25–8:50</b>
+<h3>Read the handbook</h3><p class="cue"><em>Advance to the open book. Point to the highlighted rule.</em></p>
+<p>The agent reads the handbook. Both login tests must pass before review. One checks for an extra space after the address. The other checks for a space before it. The team’s testing skill shows the agent how to run both checks.</p></article><article><b>Step 3 · 8:50–9:10</b>
+<h3>Try a fix</h3><p class="cue"><em>Advance to the code editor. Point to the green line.</em></p>
+<p>The agent edits the copy in the sandbox. That green line removes spaces from the end of the email address. It’s a reasonable first attempt. The agent runs both tests.</p></article><article><b>Step 4 · 9:10–9:35</b>
+<h3>Check the result</h3><p class="cue"><em>Advance to the results. Hold on the red cross for three seconds.</em></p>
+<p>Would you send this for review? The test for a space at the end passes. The red cross tells us an address with a space at the beginning still fails. The harness returns that result to the model. Now it has a reason to change its approach.</p></article><article><b>Step 5 · 9:35–10:00</b>
+<h3>Revise and retest</h3><p class="cue"><em>Advance to two green checks.</em></p>
+<p>The agent removes spaces from both ends of the email address and reruns the same tests. Both pass.</p>
+<p>That’s the agent loop. The result changed the next action. For this pilot, I’d allow two attempts. A second failure would send the evidence to an engineer.</p></article><article><b>Step 6 · 10:00–10:30</b>
+<h3>Hand off for review</h3><p class="cue"><em>Advance to the badge and the pull request. Let “Needs review” remain visible.</em></p>
+<p>The badge lets the agent open a pull request in GitHub. That’s a proposed change. Both tests passed, and the screen still says “Needs review.”</p>
+<p>Here’s a question those tests didn’t cover. Did the fix change only the email field, or did it accidentally change how we handle passwords too?</p></article></section>
+<section><b>Slide 8 of 8 · 10:30–12:00</b>
+<h2>Build, buy, or rent?</h2><p class="cue"><em>Advance to the whole office. Point to the four choices, then look back at the audience.</em></p>
+<p>So how far did we go? We delegated the investigation, the edit and the tests. An engineer still decides whether the change goes ahead.</p>
+<p>Look at the office we put together. We rent model access and a workspace. We buy a coding agent. We reuse the connections to our company systems. We build our own procedures and set the rules for approval.</p>
+<p>Here’s how I’d decide whether to expand the pilot. Compare similar bugs with and without the agent. For each group, add the cost of software, computing and people’s time, including failed attempts and review. Divide by the number of fixes our engineers accept.</p>
+<p>I’d expand only if the cost per accepted fix falls, customers get fixes at least as quickly and we see no increase in defects after release.</p>
+<p>I’d start with one recurring task and one named reviewer. Which task on your team has a clear test of success and a person ready to take responsibility for the result?</p>
+</section></main>
+</body></html>
