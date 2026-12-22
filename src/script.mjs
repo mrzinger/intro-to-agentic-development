@@ -19,7 +19,7 @@ export function readScript(markdown) {
       intro.push(paragraph);
     }
   }
-  if (slides.length !== 8 || slides[6].steps.length !== 6) throw Error("Expected eight slides with six demo steps");
+  if (slides.length !== 10 || slides[7].steps.length !== 6) throw Error("Expected ten slides with six demo steps");
   return {slides,intro};
 }
 
@@ -59,7 +59,7 @@ button{color:#204eb9;float:right;background:none;border:1px solid #bac9e5;paddin
  article{margin-top:.55em}
  p{margin:.37em 0}
  .cue{font-size:.9em}
- section:nth-child(3),section:nth-child(5),section:nth-child(7),section:nth-child(8){break-before:page}
+ section:nth-child(4),section:nth-child(7),section:nth-child(8),section:nth-child(9){break-before:page}
  article,p{break-inside:avoid}
 }
 </style></head><body>

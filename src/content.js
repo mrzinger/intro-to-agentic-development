@@ -40,16 +40,24 @@ const references = {
     "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
   ],
   "gpt": [
-    "OpenAI · GPT-5",
-    "https://openai.com/index/introducing-gpt-5/"
+    "OpenAI · Models",
+    "https://developers.openai.com/api/docs/models"
   ],
   "claude": [
-    "Anthropic · Claude Sonnet 4.5",
-    "https://www.anthropic.com/news/claude-sonnet-4-5"
+    "Anthropic · Models",
+    "https://platform.claude.com/docs/en/models/overview"
   ],
   "gemini": [
-    "Google · Gemini 2.5 Pro",
-    "https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/"
+    "Google · Gemini models",
+    "https://ai.google.dev/gemini-api/docs/models"
+  ],
+  "context": [
+    "Anthropic · Effective context engineering for AI agents",
+    "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+  ],
+  "evidence": [
+    "Research · Are repository context files helpful?",
+    "https://arxiv.org/abs/2602.11988"
   ],
   "codex": [
     "OpenAI · Codex",
@@ -60,8 +68,8 @@ const references = {
     "https://code.claude.com/docs/en/overview"
   ],
   "cli": [
-    "Google · Gemini CLI",
-    "https://github.com/google-gemini/gemini-cli"
+    "Google · Antigravity CLI",
+    "https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"
   ],
   "agents": [
     "OpenAI · AGENTS.md",
@@ -105,12 +113,32 @@ const references = {
   ]
 };
 
+// Sources of context: icon, name, login bug example, who keeps it current.
+const contextSources = [
+  ["Building2", "Business knowledge", "Customers sign in with their email address", "Product owners"],
+  ["Network", "Architecture decisions", "One shared service handles every login", "Architects"],
+  ["BookOpen", "Team instructions", "Both login tests must pass before review", "Development team"],
+  ["ListChecks", "Skills", "How to set up a test account and run checks", "Development team"],
+  ["CircleCheck", "Tests and definition of done", "Spaces before or after an address are ignored", "Development and QA"],
+  ["FileSearch", "Live facts", "The Jira report, the code and the error logs", "System owners"]
+];
+
+// Architecture layers from top to bottom: decision, layer, examples, our job.
+const architecture = [
+  ["Build", "Context", "Knowledge, instructions, skills and tests", "Write it, own it, keep it current"],
+  ["Configure", "Guardrails", "Permissions, required checks and approvals", "Set our rules"],
+  ["Reuse", "Connectors", "MCP servers for GitHub, Jira, SharePoint", "Build if no suitable one exists"],
+  ["Buy", "Coding agent", "GitHub Copilot, Codex, Claude Code", "Choose and set up"],
+  ["Rent", "Workspace", "Cloud sandbox for edits and tests", "Set network and data limits"],
+  ["Rent", "Model", "GPT, Claude, Gemini", "Match to the job and budget"]
+];
+
 const slides = [
   {
     "name": "Anatomy of an AI Agent",
-    "time": "1 min",
-    "title": "Anatomy of an <em>AI agent</em>",
-    "line": "What should we build, buy, or rent?",
+    "time": "¾ min",
+    "title": "Build the <em>context</em>",
+    "line": "Buy or rent the agent. Invest in what only we know.",
     "cam": [
       32,
       -2,
@@ -121,15 +149,15 @@ const slides = [
     "refs": [
       "loop"
     ],
-    "recap": "An AI agent chooses steps, uses tools and checks the result. Follow one agent as it fixes a login bug.",
-    "label": "A digital worker"
+    "recap": "An agent chooses steps, uses tools and checks results. What it lacks is our context.",
+    "label": "Anatomy of an AI agent"
   },
   {
     "name": "The brain",
-    "time": "1½ min",
+    "time": "¾ min",
     "title": "The brain",
-    "label": "Large language model (LLM)",
-    "line": "The model chooses the next step. We can swap it to match the job and budget.",
+    "label": "Large language model (LLM) · Rent",
+    "line": "The model chooses the next step. We rent it and match it to the job and budget.",
     "cam": [
       32,
       -2,
@@ -139,21 +167,21 @@ const slides = [
     "examples": [
       {
         "provider": "openai",
-        "name": "GPT-5",
+        "name": "GPT models",
         "ref": "gpt",
-        "detail": "A model that can reason about code. Here it could infer why one customer’s sign-in failed."
+        "detail": "A model family that can reason about code. Here it could infer why one customer’s sign-in failed."
       },
       {
         "provider": "anthropic",
-        "name": "Claude Sonnet 4.5",
+        "name": "Claude models",
         "ref": "claude",
-        "detail": "A model that can work through coding tasks. It could propose a test for the sign-in form."
+        "detail": "A model family that can work through coding tasks. It could propose a test for the sign-in form."
       },
       {
         "provider": "google",
-        "name": "Gemini 2.5 Pro",
+        "name": "Gemini models",
         "ref": "gemini",
-        "detail": "A model that can reason over a long input, such as a bug report and the relevant code."
+        "detail": "A model family that can reason over a long input, such as a bug report and the relevant code."
       }
     ],
     "refs": [
@@ -165,17 +193,20 @@ const slides = [
     "recap": "We can swap models when our coding tool supports them. The animals illustrate costs for different jobs. They don’t rank the suppliers below.",
     "tiers": [
       [
-        "Rat",
+        "rat",
+        "Small",
         "$",
         "Sort tickets"
       ],
       [
-        "Cat",
+        "cat",
+        "Medium",
         "$$",
         "Write tests"
       ],
       [
-        "Monkey",
+        "monkey",
+        "Large",
         "$$$",
         "Trace bugs"
       ]
@@ -183,9 +214,9 @@ const slides = [
   },
   {
     "name": "The nervous system",
-    "time": "1½ min",
+    "time": "1 min",
     "title": "The body",
-    "label": "Harness and tools",
+    "label": "Harness and tools · Buy",
     "line": "The harness is the nervous system. Tools are the eyes and hands.",
     "cam": [
       20,
@@ -214,9 +245,9 @@ const slides = [
       },
       {
         "provider": "google",
-        "name": "Gemini CLI",
+        "name": "Antigravity CLI",
         "ref": "cli",
-        "detail": "An open-source coding agent for the terminal. It illustrates how a team can adopt an existing harness and extend it."
+        "detail": "Google’s coding agent for the terminal. It illustrates how a team can adopt an existing harness and extend it."
       }
     ],
     "refs": [
@@ -226,13 +257,13 @@ const slides = [
       "code",
       "cli"
     ],
-    "recap": "The harness runs a tool and sends the result back to the model. A custom harness gives us control over that process and adds maintenance work."
+    "recap": "The harness runs a tool and sends the result back to the model. Vendors already sell this. A custom harness adds maintenance work we would own."
   },
   {
     "name": "The office",
-    "time": "1½ min",
+    "time": "¾ min",
     "title": "We rent the office",
-    "label": "Execution environment",
+    "label": "Execution environment · Rent",
     "line": "A sandbox gives the agent a separate workspace. The screen shows what its tools do.",
     "cam": [
       92,
@@ -269,9 +300,9 @@ const slides = [
   },
   {
     "name": "Connections to other systems",
-    "time": "1 min",
+    "time": "¾ min",
     "title": "Connected tools",
-    "label": "Model Context Protocol (MCP)",
+    "label": "Model Context Protocol (MCP) · Reuse",
     "line": "MCP servers connect the agent to company tools. Here the agent reads a Jira bug report.",
     "cam": [
       221,
@@ -322,10 +353,10 @@ const slides = [
   },
   {
     "name": "The handbook and the badge",
-    "time": "1½ min",
+    "time": "1 min",
     "title": "Handbook and badge",
-    "label": "Instructions, skills and access",
-    "line": "Instructions and skills guide the work. The badge limits what the agent can do.",
+    "label": "Context and access · Build",
+    "line": "The handbook tells the agent how we work. The badge limits what it can do.",
     "cam": [
       195,
       71,
@@ -359,6 +390,28 @@ const slides = [
       "review"
     ],
     "recap": "The handbook says which tests to run. A skill explains how. The badge lets the agent propose a change. We require an engineer’s approval before it goes into the main codebase."
+  },
+  {
+    "name": "Context",
+    "time": "1½ min",
+    "title": "Context is what we <em>build</em>",
+    "label": "The part nobody can sell us",
+    "line": "Everything the agent needs to know about us to do the job right.",
+    "cam": [
+      195,
+      71,
+      764,
+      360
+    ],
+    "diagram": "context",
+    "examples": [],
+    "refs": [
+      "context",
+      "evidence",
+      "project",
+      "skills"
+    ],
+    "recap": "A new hire with no onboarding guesses, and so does an agent. Give it only what the task needs. Research found that repository context files often add cost without improving results, so keep ours short, owned and tested."
   },
   {
     "name": "A login bug in practice",
@@ -404,7 +457,30 @@ const slides = [
     "name": "Build, buy, or rent?",
     "time": "1½ min",
     "title": "Build, buy, or rent?",
-    "label": "Our pilot",
+    "label": "The architecture on one page",
+    "line": "Get the machinery from the market. Put our effort into the top layer.",
+    "cam": [
+      195,
+      71,
+      764,
+      360
+    ],
+    "diagram": "stack",
+    "examples": [],
+    "refs": [
+      "copilot",
+      "office",
+      "mcp",
+      "review"
+    ],
+    "recap": "Vendors provide models, coding agents, workspaces and many connectors. We still choose, configure and pay for them. Our own work is the context, the rules and any connector the market doesn’t offer."
+  },
+  {
+    "name": "What we ask",
+    "time": "1½ min",
+    "title": "Fund the <em>context</em>",
+    "label": "What we ask of you",
+    "line": "One pilot. A named owner. Time to write down what we know.",
     "cam": [
       195,
       71,
@@ -412,6 +488,6 @@ const slides = [
       360
     ],
     "examples": [],
-    "recap": "Would we expand the pilot? Compare cost per accepted fix, delivery time and defects after release with and without the agent."
+    "recap": "Expand only if cost per accepted fix falls without slower fixes or more defects."
   }
 ];

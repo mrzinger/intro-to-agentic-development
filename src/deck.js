@@ -4,6 +4,7 @@ const number = i => String(i+1).padStart(2,"0");
 let recap = document.body.hasAttribute("data-recap") || location.hash === "#recap";
 const stage = $("#stage");
 const last = slides.length - 1;
+const demo = slides.findIndex(s=>s.name==="A login bug in practice");
 let current = 0, step = 0;
 const providers = {
   openai:["OpenAI","@@openai@@"], anthropic:["Anthropic","@@anthropic@@"],
@@ -23,7 +24,7 @@ function aim([x,y,w,h],animate=true) {
   const ratio=Math.max(1,world.clientWidth)/Math.max(1,world.clientHeight);
   // Keep the edge of a close-up between objects, even on a wide projector.
   const extent=Math.max(w,h*ratio);
-  const closeUp=current===5 || current===6;
+  const closeUp=current>=5 && current<=demo;
   const dest=[x,y,extent,closeUp?(1-w/extent)*50:0,closeUp?(1-h*ratio/extent)*50:0];
   const set=([cx,cy,width,insetX,insetY])=>{
     camera=[cx,cy,width,insetX,insetY];
@@ -50,13 +51,13 @@ narrow.addEventListener("change",()=>{refresh();pointCamera(false)});
 const monitor = [178,62,136,104];
 const sequence = [
   {title:"Read the ticket", text:"A customer can’t sign in after pasting an email address. The agent reads the Jira report.", shot:"issue", cam:monitor},
-  {title:"Read the handbook", text:"The agent checks AGENTS.md.", rule:"Both login tests must pass before review.",
+  {title:"Gather context", text:"The agent checks AGENTS.md, our team’s instructions.", rule:"Both login tests must pass before review.",
     shot:"handbook", cam:[32,48,162,148]},
   {title:"Try a fix", text:"The agent removes spaces at the end of the address and runs both tests in the sandbox.",
     shot:"edit", cam:monitor},
-  {title:"Check the result", text:"One test fails. What if the space comes first?", shot:"fail", cam:monitor},
+  {title:"Check the result", text:"One test fails. Our context caught a fix that looked right.", shot:"fail", cam:monitor},
   {title:"Revise and retest", text:"The agent removes spaces at both ends. Both tests pass.", shot:"pass", cam:monitor},
-  {title:"Hand off for review", text:"The agent’s badge lets it open a pull request. Only an engineer can approve the fix.",
+  {title:"Hand off for review", text:"The agent’s badge lets it open a pull request. Our rules require an engineer to approve it.",
     shot:"reviewer", cam:[90,52,312,202]}
 ];
 
@@ -87,8 +88,8 @@ function labelScene(beat) {
 const layers=[...world.querySelectorAll("[data-from]")];
 function pointCamera(animate=true) {
   const s=slides[current];
-  const beat=current===6 ? sequence[step] : null;
-  world.dataset.shot=beat?.shot ?? (current===7?"reviewer":current>=4?"issue":"");
+  const beat=current===demo ? sequence[step] : null;
+  world.dataset.shot=beat?.shot ?? (current===last?"reviewer":current>=4?"issue":"");
   world.dataset.scene=current;
   world.classList.toggle("expanded",current>=4);
   layers.forEach(g=>g.classList.toggle("visible",current>=+g.dataset.from && current<=+(g.dataset.through??last)));
@@ -120,8 +121,8 @@ function cover(s){
 }
 
 function concept(s){
-  const tiers=s.tiers ? `<div class="tiers" aria-label="Illustrative tasks and costs">${s.tiers.map(([name,cost,task])=>
-    `<div><span class="animal ${name.toLowerCase()}"></span><b>${name} <small>${cost}</small></b><span>${task}</span></div>`).join("")}</div>`:"";
+  const tiers=s.tiers ? `<div class="tiers" aria-label="Illustrative tasks and costs">${s.tiers.map(([animal,size,cost,task])=>
+    `<div><span class="animal ${animal}"></span><b>${size} <small>${cost}</small></b><span>${task}</span></div>`).join("")}</div>`:"";
   const description=recap ? s.recap : s.line;
   return `<div class="eyebrow">${s.label}</div><h1>${s.title}</h1>
     <p>${current===4 && narrow.matches ? description.replace("on the wall","below") : description}</p>${tiers}`;
@@ -135,20 +136,29 @@ function simulation(){
 
 function summary(s){
   const rows=[
-    ["Rent","Model access and a cloud workspace"],
-    ["Buy","A coding agent with a harness"],
-    ["Reuse","Connectors for company systems"],
-    ["Build","Our playbooks and approval rules"]
+    ["Pilot","One recurring task and one named reviewer"],
+    ["Owner","One person accountable for the context"],
+    ["Budget","Team time to write it, plus a capped tool spend"],
+    ["Measure","Cost per accepted fix, delivery time and defects"]
   ];
   return `<div class="eyebrow">${s.label}</div><h1>${s.title}</h1>
-    <p>${recap?s.recap:"What does each accepted fix cost, including review?"}</p>
-    <dl class="plan">${rows.map(([verb,detail])=>`<div><dt>${verb}</dt><dd>${detail}</dd></div>`).join("")}</dl>`;
+    <p>${recap?s.recap:s.line}</p>
+    <dl class="plan">${rows.map(([term,detail])=>`<div><dt>${term}</dt><dd>${detail}</dd></div>`).join("")}</dl>`;
 }
+
+const diagrams = {
+  context: ()=>`<ul class="sources">${contextSources.map(([symbol,name,example,owner])=>
+      `<li>${icon(symbol)}<b>${name}</b><span>${example}</span><small>${owner}</small></li>`).join("")}</ul>
+    <ol class="flow"><li>What we know</li><li>Only what this task needs</li><li>The agent</li></ol>
+    <p class="principle">Short · Specific · Owned · Tested</p>`,
+  stack: ()=>`<ol class="stack">${architecture.map(([verb,layer,examples,job])=>
+      `<li data-verb="${verb}"><strong>${verb}</strong><b>${layer}</b><span>${examples}</span><small>${job}</small></li>`).join("")}</ol>`
+};
 
 function examples(s) {
   $("#examples").dataset.count=s.examples.length;
   if (!s.examples.length || (current===4 && !narrow.matches)) return "";
-  const labels=["","Model examples","Coding agents","Sandboxes","Connected tools","Team guidance","Example workflow"];
+  const labels=["","Model examples","Coding agents","Sandboxes","Connected tools","Team guidance","","Example workflow"];
   return `<span class="caption">${recap?'Explore examples':labels[current]}</span>`+s.examples.map(({provider:id,name:text},i)=>{
     const [company,src]=providers[id];
     const label=`<img alt="" src="${src}"><span>${text}<small>${company}</small></span>`;
@@ -175,7 +185,9 @@ function refresh(){
   $("#mode span").textContent=recap?"Present":"Recap";
   $("#mode .icon use").setAttribute("href",recap?"#i-Play":"#i-BookOpen");
   $("#again").innerHTML=recap ? icon("RotateCcw")+"Replay" : icon("BookOpen")+"Start recap";
-  $("#copy").innerHTML=current===0?cover(s):current===last?summary(s):current===6?simulation():concept(s);
+  $("#copy").innerHTML=current===0?cover(s):current===last?summary(s):current===demo?simulation():concept(s);
+  stage.dataset.diagram=s.diagram ?? "";
+  $("#diagram").innerHTML=diagrams[s.diagram]?.() ?? "";
   $("#examples").innerHTML=examples(s);
   pointCamera();
 }
@@ -188,8 +200,8 @@ function showStep(i){
   $("#announce").textContent=[beat.title+".",beat.text,beat.rule].join(" ");
 }
 function advance(dir){
-  if(current===6 && step+dir>=0 && step+dir<sequence.length) return showStep(step+dir);
-  if(current===last && dir===-1) return go(6,sequence.length-1);
+  if(current===demo && step+dir>=0 && step+dir<sequence.length) return showStep(step+dir);
+  if(current===demo+1 && dir===-1) return go(demo,sequence.length-1);
   go(current+dir);
 }
 

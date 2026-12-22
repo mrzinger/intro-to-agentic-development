@@ -115,7 +115,7 @@ p {color:var(--text);line-height:1.4;letter-spacing:-.021em}
 .eyebrow,.caption {color:var(--blue);font-weight:730;letter-spacing:.098em;text-transform:uppercase;font-size:.62em;line-height:1.4}
 .eyebrow {margin-bottom:1em}
 #script .eyebrow,#example-detail .eyebrow {font-size:13px}
-#stage:not([data-page="7"]) {cursor:pointer}
+#stage:not([data-page="9"]) {cursor:pointer}
 #stage[data-recap=true] #copy p {font-size:.91em}
 #mode[aria-pressed=true] {color:var(--blue)}
 #viewport {display:grid;grid-template-rows:minmax(0,1fr) auto;grid-area:1/2;min-height:0;min-width:0;margin:.65em .75em .3em .65em;overflow:hidden;border-radius:.72em}
@@ -127,7 +127,7 @@ footer {border:none}
 .primary {background:var(--blue);color:white;gap:.8em;border-radius:.64em;padding:.95em 1.4em;font-size:.76em;font-weight:620}
 .primary:hover:not(:disabled) {background:var(--deep);color:white}
 .plan {margin-top:1em;font-size:.81em}
-.plan div {display:grid;grid-template-columns:3.5em auto;gap:.6em;border-top:1px solid var(--rule);padding:.55em 0}
+.plan div {display:grid;grid-template-columns:4.8em auto;gap:.6em;border-top:1px solid var(--rule);padding:.55em 0}
 .plan dt {font-weight:680;color:var(--blue)}
 .tiers {display:flex;justify-content:space-between;font-size:.75em;margin-top:1.45em;max-width:26em}
 .tiers>div {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.18em .4em}
@@ -192,7 +192,7 @@ button.example:hover small {color:var(--blue)}
 #world[data-shot="handbook"] .person {clip-path:url(#legs)}
 #world[data-shot="handbook"] :is(.wiring,.book) {opacity:0;transition:none}
 #world[data-shot="handbook"] .reading {opacity:1}
-#world[data-scene="6"] .book.visible {transition:none}
+#world[data-scene="7"] .book.visible {transition:none}
 #world[data-shot="handbook"] .book.visible {opacity:0}
 #world[data-shot="reviewer"] #badge rect:first-child {stroke:#2655e9;stroke-width:4}
 #world:is([data-shot="pass"],[data-shot="fail"]) .test-screen,
@@ -202,7 +202,7 @@ button.example:hover small {color:var(--blue)}
 #world[data-scene="4"] .ticket {animation:arrival .3s 1.87s backwards}
 #world[data-scene="4"] #screen {animation:arrival .22s 1.8s backwards reverse}
 @keyframes arrival {from {opacity:0} to {opacity:1}}
-#world[data-scene="6"]:not([data-shot="handbook"]) .active-tool {opacity:1;animation:indicate .88s .54s ease backwards}
+#world[data-scene="7"]:not([data-shot="handbook"]) .active-tool {opacity:1;animation:indicate .88s .54s ease backwards}
 @keyframes indicate {0% {opacity:0} 50% {stroke-width:5} 100% {stroke-width:2.6}}
 .reading-rule {background:linear-gradient(#dbe8ff,#dbe8ff) no-repeat left bottom / 100% 100%;color:var(--ink);font-weight:620;animation:read-rule .95s .7s both}
 @keyframes read-rule {from {background-size:0 100%} to {background-size:100% 100%}}
@@ -246,7 +246,7 @@ button.example:hover small {color:var(--blue)}
   .plan div {display:block;padding:.42em 0}
   .plan dt,.plan dd {display:inline}
   .plan dt {margin-right:.45em}
-  main[data-page="7"] {grid-template-rows:9.55em minmax(0,1fr) 6.7em}
+  main[data-page="9"] {grid-template-rows:9.55em minmax(0,1fr) 6.7em}
 }
 @media(max-width:600px) and (max-aspect-ratio:11/10) {
   main {--pad:3.3vw;grid-template-rows:12em minmax(0,1fr) 6.5em}
@@ -258,11 +258,11 @@ button.example:hover small {color:var(--blue)}
   .tiers {font-size:.7em}
   .tiers>div {gap:.12em .2em}
   .plan {display:block;font-size:.77em}
-  .plan div {display:grid;grid-template-columns:3.5em auto;padding:.33em 0}
-  main[data-page="7"] {grid-template-rows:10.4em minmax(0,1fr) 7.6em}
+  .plan div {display:grid;grid-template-columns:4.8em auto;padding:.33em 0}
+  main[data-page="9"] {grid-template-rows:10.4em minmax(0,1fr) 7.6em}
   .brand {gap:4px} nav {gap:4px}
-  #progress button {width:4vw}
-  body:has(main[data-page="7"]) #progress button {width:3.3vw;padding:0 1px}
+  #progress button {width:3.3vw;padding:0 1px}
+  body:has(main[data-page="9"]) #progress button {width:2.6vw}
   #viewport {margin:0 .36em .35em}
 }
 @media(max-height:680px) and (max-aspect-ratio:11/10) {
@@ -289,6 +289,52 @@ button.example:hover small {color:var(--blue)}
   #copy .plan {margin-top:.85em}
 }
 h1 em {white-space:nowrap}
+
+/* Diagram slides give the whole stage to one picture. */
+#diagram {display:none}
+main:is([data-diagram=context],[data-diagram=stack]) {grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr)}
+main:is([data-diagram=context],[data-diagram=stack]) #copy {grid-area:1/1;margin:1.1em var(--pad) 0;padding:0}
+main:is([data-diagram=context],[data-diagram=stack]) #copy p {margin-top:.45em;max-width:none}
+main:is([data-diagram=context],[data-diagram=stack]) .eyebrow {margin-bottom:.45em}
+main:is([data-diagram=context],[data-diagram=stack]) #viewport {grid-area:2/1;grid-template-rows:minmax(0,1fr);margin:.7em var(--pad) .9em;border-radius:0}
+main:is([data-diagram=context],[data-diagram=stack]) :is(#world,#component-key) {visibility:hidden}
+main:is([data-diagram=context],[data-diagram=stack]) :is(#world,#diagram) {grid-area:1/1;min-height:0}
+main:is([data-diagram=context],[data-diagram=stack]) #component-key {display:none}
+main:is([data-diagram=context],[data-diagram=stack]) #diagram {display:flex;flex-direction:column;gap:2.2cqh;container-type:size}
+#diagram :is(ul,ol) {list-style:none;margin:0;padding:0}
+.sources {flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1.6cqh 1.2cqw;font-size:min(1.65cqw,4.1cqh)}
+.sources li {display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;column-gap:.65em;row-gap:.35em;align-items:center;background:white;border:1px solid var(--rule);border-radius:.7em;padding:.8em 1em}
+.sources .icon {width:1.5em;height:1.5em;color:var(--blue)}
+.sources b {font-weight:690;line-height:1.15}
+.sources span {grid-column:1/-1;color:var(--text);line-height:1.3;align-self:start}
+.sources small {grid-column:1/-1;font-size:.72em;font-weight:650;color:var(--blue);letter-spacing:.02em}
+.flow {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4cqw;font-size:min(1.6cqw,4cqh)}
+.flow li {position:relative;text-align:center;padding:.65em .4em;border-radius:.6em;background:#dbe8ff;font-weight:650}
+.flow li:last-child {background:var(--blue);color:white}
+.flow li+li::before {content:"→";position:absolute;right:100%;width:2.4cqw;top:50%;transform:translateY(-50%);color:var(--blue)}
+#diagram .principle {text-align:center;margin:0;color:var(--deep);font-weight:720;font-size:min(1.6cqw,4cqh)}
+#diagram .stack {flex:1;display:grid;grid-template-rows:1.5fr repeat(5,minmax(0,1fr));gap:1.2cqh;font-size:min(1.65cqw,4cqh)}
+.stack li {display:grid;grid-template-columns:7.2em 9.5em minmax(0,1fr) minmax(0,.85fr);align-items:center;gap:1em;background:white;border:1px solid var(--rule);border-radius:.6em;padding:0 1em;line-height:1.2}
+.stack strong {color:var(--blue);font-weight:760;text-transform:uppercase;letter-spacing:.06em;font-size:.8em}
+.stack b {font-weight:690}
+.stack span {color:var(--text)}
+.stack small {color:var(--muted)}
+.stack li[data-verb=Build] {background:var(--blue);border-color:var(--blue);color:white}
+.stack li[data-verb=Build] :is(b,span) {font-size:1.18em}
+.stack li[data-verb=Build] :is(strong,span,small) {color:white}
+.stack li[data-verb=Configure] {background:#dbe8ff;border-color:#a9c2fa}
+@media(max-aspect-ratio:11/10) {
+  main:is([data-diagram=context],[data-diagram=stack]) {grid-template-rows:auto minmax(0,1fr)}
+  .sources {grid-template-columns:repeat(2,minmax(0,1fr));font-size:min(3.3cqw,2.5cqh)}
+  .sources li {padding:.4em .6em;row-gap:.2em}
+  .flow {font-size:min(3cqw,2.4cqh);gap:5cqw}
+  .flow li+li::before {width:5cqw}
+  #diagram .principle {font-size:min(3.4cqw,2.6cqh)}
+  #diagram .stack {font-size:min(3.5cqw,2.5cqh)}
+  .stack li {grid-template-columns:6.8em minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:.1em .5em}
+  .stack span {grid-column:2;font-size:.86em}
+  .stack small {display:none}
+}
 @media(max-width:600px) and (max-aspect-ratio:11/10) {
   #examples[data-count="5"] {display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:.45em 0}
   #examples[data-count="5"] .example {width:33.33%;font-size:.71em}
@@ -307,7 +353,7 @@ h1 em {white-space:nowrap}
 #world[data-scene="5"] :is([data-part="guidance"],[data-part="badge"]) {fill:#174ee9}
 #world .labels .layer:not(.visible) {transition-duration:.11s}
 .office-captions {transition:opacity .23s .7s}
-#world[data-scene="6"] .office-captions {opacity:0;transition:none}
+#world[data-scene="7"] .office-captions {opacity:0;transition:none}
 #component-key {display:flex;flex-wrap:wrap;justify-content:center;gap:.45em 1.05em;
   font-size:clamp(11px,.64em,22px);font-weight:585;letter-spacing:-.018em;line-height:1.2;color:#435881}
 #component-key:not(:empty) {padding:.8em 0}
@@ -603,8 +649,7 @@ h1 em {white-space:nowrap}
    </g>
    <g class="layer" data-from="5" data-part="guidance" data-pin="-55 -17">
     <path d="M-34 0L-81 -45H-91"/>
-    <text x="-119" y="-65">Instructions</text>
-    <text x="-119" y="-45">&amp; skills</text>
+    <text x="-119" y="-48">Context</text>
    </g>
    <g class="layer" data-from="5" data-part="badge" data-pin="95 -26">
     <path d="M89 -4L111 -31"/>
@@ -613,7 +658,7 @@ h1 em {white-space:nowrap}
   </g>
  </g>
 </svg>
-<div id="component-key" aria-label="Agent components"></div></div>
+<div id="diagram"></div><div id="component-key" aria-label="Agent components"></div></div>
       <div id="examples" aria-label="Product examples"></div>
     </main>
     <footer>
@@ -709,16 +754,24 @@ h1 em {white-space:nowrap}
     "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
   ],
   "gpt": [
-    "OpenAI · GPT-5",
-    "https://openai.com/index/introducing-gpt-5/"
+    "OpenAI · Models",
+    "https://developers.openai.com/api/docs/models"
   ],
   "claude": [
-    "Anthropic · Claude Sonnet 4.5",
-    "https://www.anthropic.com/news/claude-sonnet-4-5"
+    "Anthropic · Models",
+    "https://platform.claude.com/docs/en/models/overview"
   ],
   "gemini": [
-    "Google · Gemini 2.5 Pro",
-    "https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/"
+    "Google · Gemini models",
+    "https://ai.google.dev/gemini-api/docs/models"
+  ],
+  "context": [
+    "Anthropic · Effective context engineering for AI agents",
+    "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+  ],
+  "evidence": [
+    "Research · Are repository context files helpful?",
+    "https://arxiv.org/abs/2602.11988"
   ],
   "codex": [
     "OpenAI · Codex",
@@ -729,8 +782,8 @@ h1 em {white-space:nowrap}
     "https://code.claude.com/docs/en/overview"
   ],
   "cli": [
-    "Google · Gemini CLI",
-    "https://github.com/google-gemini/gemini-cli"
+    "Google · Antigravity CLI",
+    "https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"
   ],
   "agents": [
     "OpenAI · AGENTS.md",
@@ -774,12 +827,32 @@ h1 em {white-space:nowrap}
   ]
 };
 
+// Sources of context: icon, name, login bug example, who keeps it current.
+const contextSources = [
+  ["Building2", "Business knowledge", "Customers sign in with their email address", "Product owners"],
+  ["Network", "Architecture decisions", "One shared service handles every login", "Architects"],
+  ["BookOpen", "Team instructions", "Both login tests must pass before review", "Development team"],
+  ["ListChecks", "Skills", "How to set up a test account and run checks", "Development team"],
+  ["CircleCheck", "Tests and definition of done", "Spaces before or after an address are ignored", "Development and QA"],
+  ["FileSearch", "Live facts", "The Jira report, the code and the error logs", "System owners"]
+];
+
+// Architecture layers from top to bottom: decision, layer, examples, our job.
+const architecture = [
+  ["Build", "Context", "Knowledge, instructions, skills and tests", "Write it, own it, keep it current"],
+  ["Configure", "Guardrails", "Permissions, required checks and approvals", "Set our rules"],
+  ["Reuse", "Connectors", "MCP servers for GitHub, Jira, SharePoint", "Build if no suitable one exists"],
+  ["Buy", "Coding agent", "GitHub Copilot, Codex, Claude Code", "Choose and set up"],
+  ["Rent", "Workspace", "Cloud sandbox for edits and tests", "Set network and data limits"],
+  ["Rent", "Model", "GPT, Claude, Gemini", "Match to the job and budget"]
+];
+
 const slides = [
   {
     "name": "Anatomy of an AI Agent",
-    "time": "1 min",
-    "title": "Anatomy of an <em>AI agent</em>",
-    "line": "What should we build, buy, or rent?",
+    "time": "¾ min",
+    "title": "Build the <em>context</em>",
+    "line": "Buy or rent the agent. Invest in what only we know.",
     "cam": [
       32,
       -2,
@@ -790,15 +863,15 @@ const slides = [
     "refs": [
       "loop"
     ],
-    "recap": "An AI agent chooses steps, uses tools and checks the result. Follow one agent as it fixes a login bug.",
-    "label": "A digital worker"
+    "recap": "An agent chooses steps, uses tools and checks results. What it lacks is our context.",
+    "label": "Anatomy of an AI agent"
   },
   {
     "name": "The brain",
-    "time": "1½ min",
+    "time": "¾ min",
     "title": "The brain",
-    "label": "Large language model (LLM)",
-    "line": "The model chooses the next step. We can swap it to match the job and budget.",
+    "label": "Large language model (LLM) · Rent",
+    "line": "The model chooses the next step. We rent it and match it to the job and budget.",
     "cam": [
       32,
       -2,
@@ -808,21 +881,21 @@ const slides = [
     "examples": [
       {
         "provider": "openai",
-        "name": "GPT-5",
+        "name": "GPT models",
         "ref": "gpt",
-        "detail": "A model that can reason about code. Here it could infer why one customer’s sign-in failed."
+        "detail": "A model family that can reason about code. Here it could infer why one customer’s sign-in failed."
       },
       {
         "provider": "anthropic",
-        "name": "Claude Sonnet 4.5",
+        "name": "Claude models",
         "ref": "claude",
-        "detail": "A model that can work through coding tasks. It could propose a test for the sign-in form."
+        "detail": "A model family that can work through coding tasks. It could propose a test for the sign-in form."
       },
       {
         "provider": "google",
-        "name": "Gemini 2.5 Pro",
+        "name": "Gemini models",
         "ref": "gemini",
-        "detail": "A model that can reason over a long input, such as a bug report and the relevant code."
+        "detail": "A model family that can reason over a long input, such as a bug report and the relevant code."
       }
     ],
     "refs": [
@@ -834,17 +907,20 @@ const slides = [
     "recap": "We can swap models when our coding tool supports them. The animals illustrate costs for different jobs. They don’t rank the suppliers below.",
     "tiers": [
       [
-        "Rat",
+        "rat",
+        "Small",
         "$",
         "Sort tickets"
       ],
       [
-        "Cat",
+        "cat",
+        "Medium",
         "$$",
         "Write tests"
       ],
       [
-        "Monkey",
+        "monkey",
+        "Large",
         "$$$",
         "Trace bugs"
       ]
@@ -852,9 +928,9 @@ const slides = [
   },
   {
     "name": "The nervous system",
-    "time": "1½ min",
+    "time": "1 min",
     "title": "The body",
-    "label": "Harness and tools",
+    "label": "Harness and tools · Buy",
     "line": "The harness is the nervous system. Tools are the eyes and hands.",
     "cam": [
       20,
@@ -883,9 +959,9 @@ const slides = [
       },
       {
         "provider": "google",
-        "name": "Gemini CLI",
+        "name": "Antigravity CLI",
         "ref": "cli",
-        "detail": "An open-source coding agent for the terminal. It illustrates how a team can adopt an existing harness and extend it."
+        "detail": "Google’s coding agent for the terminal. It illustrates how a team can adopt an existing harness and extend it."
       }
     ],
     "refs": [
@@ -895,13 +971,13 @@ const slides = [
       "code",
       "cli"
     ],
-    "recap": "The harness runs a tool and sends the result back to the model. A custom harness gives us control over that process and adds maintenance work."
+    "recap": "The harness runs a tool and sends the result back to the model. Vendors already sell this. A custom harness adds maintenance work we would own."
   },
   {
     "name": "The office",
-    "time": "1½ min",
+    "time": "¾ min",
     "title": "We rent the office",
-    "label": "Execution environment",
+    "label": "Execution environment · Rent",
     "line": "A sandbox gives the agent a separate workspace. The screen shows what its tools do.",
     "cam": [
       92,
@@ -938,9 +1014,9 @@ const slides = [
   },
   {
     "name": "Connections to other systems",
-    "time": "1 min",
+    "time": "¾ min",
     "title": "Connected tools",
-    "label": "Model Context Protocol (MCP)",
+    "label": "Model Context Protocol (MCP) · Reuse",
     "line": "MCP servers connect the agent to company tools. Here the agent reads a Jira bug report.",
     "cam": [
       221,
@@ -991,10 +1067,10 @@ const slides = [
   },
   {
     "name": "The handbook and the badge",
-    "time": "1½ min",
+    "time": "1 min",
     "title": "Handbook and badge",
-    "label": "Instructions, skills and access",
-    "line": "Instructions and skills guide the work. The badge limits what the agent can do.",
+    "label": "Context and access · Build",
+    "line": "The handbook tells the agent how we work. The badge limits what it can do.",
     "cam": [
       195,
       71,
@@ -1028,6 +1104,28 @@ const slides = [
       "review"
     ],
     "recap": "The handbook says which tests to run. A skill explains how. The badge lets the agent propose a change. We require an engineer’s approval before it goes into the main codebase."
+  },
+  {
+    "name": "Context",
+    "time": "1½ min",
+    "title": "Context is what we <em>build</em>",
+    "label": "The part nobody can sell us",
+    "line": "Everything the agent needs to know about us to do the job right.",
+    "cam": [
+      195,
+      71,
+      764,
+      360
+    ],
+    "diagram": "context",
+    "examples": [],
+    "refs": [
+      "context",
+      "evidence",
+      "project",
+      "skills"
+    ],
+    "recap": "A new hire with no onboarding guesses, and so does an agent. Give it only what the task needs. Research found that repository context files often add cost without improving results, so keep ours short, owned and tested."
   },
   {
     "name": "A login bug in practice",
@@ -1073,7 +1171,30 @@ const slides = [
     "name": "Build, buy, or rent?",
     "time": "1½ min",
     "title": "Build, buy, or rent?",
-    "label": "Our pilot",
+    "label": "The architecture on one page",
+    "line": "Get the machinery from the market. Put our effort into the top layer.",
+    "cam": [
+      195,
+      71,
+      764,
+      360
+    ],
+    "diagram": "stack",
+    "examples": [],
+    "refs": [
+      "copilot",
+      "office",
+      "mcp",
+      "review"
+    ],
+    "recap": "Vendors provide models, coding agents, workspaces and many connectors. We still choose, configure and pay for them. Our own work is the context, the rules and any connector the market doesn’t offer."
+  },
+  {
+    "name": "What we ask",
+    "time": "1½ min",
+    "title": "Fund the <em>context</em>",
+    "label": "What we ask of you",
+    "line": "One pilot. A named owner. Time to write down what we know.",
     "cam": [
       195,
       71,
@@ -1081,17 +1202,18 @@ const slides = [
       360
     ],
     "examples": [],
-    "recap": "Would we expand the pilot? Compare cost per accepted fix, delivery time and defects after release with and without the agent."
+    "recap": "Expand only if cost per accepted fix falls without slower fixes or more defects."
   }
 ];
 
-const narration = [{"title":"Anatomy of an AI agent","time":"0:00–1:00","lines":[{"cue":true,"text":"Begin on the brain. Read the customer’s words aloud."},{"cue":false,"text":"“I can sign in when I type my email address. When I paste the very same address, the app says it’s wrong.”"},{"cue":false,"text":"Your support team gets that message on Monday. How far would you trust an AI agent to go? Investigate the problem? Change the code? Release the fix to customers?"},{"cue":true,"text":"Pause for three seconds."},{"cue":false,"text":"An AI agent can choose a step, use a tool and change course based on the result. In software development, that could mean revising a fix after a failed test."},{"cue":false,"text":"We’ll ask the agent to prepare a tested fix for review. We’ll buy a coding tool, rent computing capacity and decide what to build ourselves. One subscription may cover several of those choices."}],"steps":[]},{"title":"The brain","time":"1:00–2:30","lines":[{"cue":true,"text":"Point to the animals as you compare the three jobs. Keep the examples separate from the cost comparison."},{"cue":false,"text":"The brain is a large language model, or LLM. Give it that customer’s message and it might suggest looking for an extra space in the pasted address. That’s a promising guess. We still need a way to check it."},{"cue":false,"text":"How much thinking do we want to pay for? Imagine a hundred messages like this in the support queue. The rat represents a small, fast model that could sort them by topic. The cat might write a test for this particular bug. The monkey represents a more expensive option we might try when the cause is hard to trace."},{"cue":false,"text":"The dollar signs are illustrative. The animals don’t correspond to the three suppliers below."},{"cue":false,"text":"When our coding tool supports several models, we can swap the brain without replacing the rest of the worker. I’d give two candidates the same set of past tickets and see how many fixes an engineer accepts. A cheaper model can cost more per fix if an engineer spends half an hour correcting each result."}],"steps":[]},{"title":"The body","time":"2:30–4:00","lines":[{"cue":true,"text":"Trace the path from the brain to “Run tests” and back."},{"cue":false,"text":"Imagine hiring someone who can tell you exactly which test to run, but has no way to run it. That’s where we are with the model on its own."},{"cue":false,"text":"Now we give our worker eyes and hands. One tool reads a file. Another edits it. A third runs a test. The nervous system that coordinates them is called the harness."},{"cue":false,"text":"Here’s one round trip. The model asks to run the login test. The harness checks that the action is allowed, calls the tool and returns the result to the model. If the test fails, the model can use that evidence to choose a different next step."},{"cue":false,"text":"We can buy a coding agent such as GitHub Copilot that already includes a harness. I’d build a custom harness only if the products we tried were missing an essential step or control, and the benefit justified maintaining it ourselves."},{"cue":false,"text":"Where can we let it work?"}],"steps":[]},{"title":"We rent the office","time":"4:00–5:30","lines":[{"cue":true,"text":"Let the room appear. Point to the monitor when you introduce the tools."},{"cue":false,"text":"If one new colleague joined your team, would you commission a new office building? For this pilot, we rent the office."},{"cue":false,"text":"The office is the execution environment. Here it’s a GitHub Copilot cloud sandbox, a separate workspace where the agent can edit a copy of the code and run tests. The provider looks after the computers. Our team decides what goes in the room."},{"cue":false,"text":"For this login problem, we’ll give it the application code, a test account and a way to run the login checks. It can do the job without access to real customer records."},{"cue":false,"text":"Watch the monitor as we go. It lets us see which tool is in use and what comes back. The software can receive those results directly."},{"cue":false,"text":"If we already operate a suitable internal platform, we could run the workspace there. The business question is who will keep it running, and what that will cost."},{"cue":false,"text":"There’s still something missing from the desk. Where does the work come from?"}],"steps":[]},{"title":"Connected tools","time":"5:30–6:30","lines":[{"cue":true,"text":"Follow the connection from Jira through the blue MCP box to the monitor."},{"cue":false,"text":"Our support team keeps bug reports in Jira. How can the agent read the ticket without someone copying it over?"},{"cue":false,"text":"The blue box stands for the Model Context Protocol, or MCP. It’s a common way for the agent to ask a connected system for information or an action. Here an MCP server offers a tool to look up a Jira ticket. There’s the report on our monitor."},{"cue":false,"text":"The other names on the wall show possible connections. Each one needs its own access rules. We can reuse an existing connector for GitHub. If a vital system exists only inside our company, that might be the one connector worth building."},{"cue":false,"text":"Who decides which doors this worker can open?"}],"steps":[]},{"title":"Handbook and badge","time":"6:30–8:00","lines":[{"cue":true,"text":"Point to the handbook, then the ID badge. Say “agents dot M D” for AGENTS.md."},{"cue":false,"text":"On day one, we give our worker two things. The handbook says how we do the job. The badge controls what the worker is allowed to do."},{"cue":false,"text":"In our project, the handbook includes a file called AGENTS.md. It says both login tests must pass before review. A skill adds a reusable procedure. It might tell the agent how to set up a test account, run the checks and capture the results."},{"cue":false,"text":"What happens if the agent skips a step?"},{"cue":true,"text":"Pause. Point back to the badge."},{"cue":false,"text":"The badge lets the agent propose a change. We configure GitHub to block that change from reaching the main codebase until the required checks pass and an engineer approves it. That safeguard still works even if the agent misses a line in the handbook."},{"cue":false,"text":"That’s work our team owns even when we buy the software. Let’s see how those choices play out with our customer’s login problem."}],"steps":[]},{"title":"Fix the login bug","time":"8:00–10:30","lines":[],"steps":[{"title":"Read the ticket","time":"8:00–8:25","lines":[{"cue":true,"text":"Entering slide 7 shows this first view. Let the monitor come into focus."},{"cue":false,"text":"This is a simulation. The agent has retrieved the Jira report. Remember the clue? Typing works. Pasting fails. Could the customer have picked up an extra space when copying the address? The agent now has a theory to test."}],"steps":[]},{"title":"Read the handbook","time":"8:25–8:50","lines":[{"cue":true,"text":"Advance to the open book. Point to the highlighted rule."},{"cue":false,"text":"The agent reads the handbook. Both login tests must pass before review. One checks for an extra space after the address. The other checks for a space before it. The team’s testing skill shows the agent how to run both checks."}],"steps":[]},{"title":"Try a fix","time":"8:50–9:10","lines":[{"cue":true,"text":"Advance to the code editor. Point to the green line."},{"cue":false,"text":"The agent edits the copy in the sandbox. That green line removes spaces from the end of the email address. It’s a reasonable first attempt. The agent runs both tests."}],"steps":[]},{"title":"Check the result","time":"9:10–9:35","lines":[{"cue":true,"text":"Advance to the results. Hold on the red cross for three seconds."},{"cue":false,"text":"Would you send this for review? The test for a space at the end passes. The red cross tells us an address with a space at the beginning still fails. The harness returns that result to the model. Now it has a reason to change its approach."}],"steps":[]},{"title":"Revise and retest","time":"9:35–10:00","lines":[{"cue":true,"text":"Advance to two green checks."},{"cue":false,"text":"The agent removes spaces from both ends of the email address and reruns the same tests. Both pass."},{"cue":false,"text":"That’s the agent loop. The result changed the next action. For this pilot, I’d allow two attempts. A second failure would send the evidence to an engineer."}],"steps":[]},{"title":"Hand off for review","time":"10:00–10:30","lines":[{"cue":true,"text":"Advance to the badge and the pull request. Let “Needs review” remain visible."},{"cue":false,"text":"The badge lets the agent open a pull request in GitHub. That’s a proposed change. Both tests passed, and the screen still says “Needs review.”"},{"cue":false,"text":"Here’s a question those tests didn’t cover. Did the fix change only the email field, or did it accidentally change how we handle passwords too?"}],"steps":[]}]},{"title":"Build, buy, or rent?","time":"10:30–12:00","lines":[{"cue":true,"text":"Advance to the whole office. Point to the four choices, then look back at the audience."},{"cue":false,"text":"So how far did we go? We delegated the investigation, the edit and the tests. An engineer still decides whether the change goes ahead."},{"cue":false,"text":"Look at the office we put together. We rent model access and a workspace. We buy a coding agent. We reuse the connections to our company systems. We build our own procedures and set the rules for approval."},{"cue":false,"text":"Here’s how I’d decide whether to expand the pilot. Compare similar bugs with and without the agent. For each group, add the cost of software, computing and people’s time, including failed attempts and review. Divide by the number of fixes our engineers accept."},{"cue":false,"text":"I’d expand only if the cost per accepted fix falls, customers get fixes at least as quickly and we see no increase in defects after release."},{"cue":false,"text":"I’d start with one recurring task and one named reviewer. Which task on your team has a clear test of success and a person ready to take responsibility for the result?"}],"steps":[]}];
+const narration = [{"title":"Build the context","time":"0:00–0:45","lines":[{"cue":true,"text":"Begin on the brain. Lead with the answer."},{"cue":false,"text":"Here is the recommendation before the explanation. Most of what an AI agent needs can be bought or rented today. What nobody can sell us is context: what our company knows, how we work and what “done” means here. That’s where I want our effort to go."},{"cue":false,"text":"To show why, we’ll follow one agent as it fixes a customer’s login bug. “I can sign in when I type my email address. When I paste the very same address, the app says it’s wrong.”"}],"steps":[]},{"title":"The brain","time":"0:45–1:30","lines":[{"cue":true,"text":"Point to the animals as you compare the three jobs."},{"cue":false,"text":"The brain is a large language model, or LLM. It reads the complaint and suggests what to try next. It’s a capable guesser that knows nothing about our company unless we tell it."},{"cue":false,"text":"Models come in sizes. A small one can sort a support queue. A larger, more expensive one may be worth it for a bug that’s hard to trace. The dollar signs are illustrative."},{"cue":false,"text":"We don’t train this. We rent it, and when our coding tool supports several models we can switch."}],"steps":[]},{"title":"The body","time":"1:30–2:30","lines":[{"cue":true,"text":"Trace the path from the brain to “Run tests” and back."},{"cue":false,"text":"A model on its own can tell you which test to run, but it can’t run it. Tools let it read files, edit them and run tests. The harness coordinates them."},{"cue":false,"text":"The model asks to run the login test. The harness checks that the action is allowed, runs it and returns the result. If the test fails, the model uses that evidence to choose a different step."},{"cue":false,"text":"This is the part many teams are tempted to build. GitHub Copilot, Codex, Claude Code and others already include it. I’d buy it. We’d build our own only if an essential control were missing, and we were ready to maintain it for years."}],"steps":[]},{"title":"We rent the office","time":"2:30–3:15","lines":[{"cue":true,"text":"Let the room appear. Point to the monitor."},{"cue":false,"text":"The office is the execution environment: a sandbox, a separate workspace where the agent can edit a copy of the code and run tests. We wouldn’t commission a building for one new colleague, so we rent it."},{"cue":false,"text":"Our team still decides what goes in the room. For this bug that’s the application code, a test account and the login checks. No access to customer records, and the ticket is cleaned of personal data before the agent sees it."}],"steps":[]},{"title":"Connected tools","time":"3:15–4:00","lines":[{"cue":true,"text":"Follow the connection from Jira through the blue MCP box to the monitor."},{"cue":false,"text":"The bug report is in Jira. The Model Context Protocol, or MCP, is a common way for an agent to ask another system for information or an action."},{"cue":false,"text":"Connectors for Jira, GitHub and SharePoint already exist, so we reuse them and control what each one may access. We’d build one only where no suitable connector exists, typically for a system only we have."},{"cue":false,"text":"So far we haven’t built anything. Every competitor can buy the same office."}],"steps":[]},{"title":"Handbook and badge","time":"4:00–5:00","lines":[{"cue":true,"text":"Point to the handbook, then the ID badge."},{"cue":false,"text":"On day one we give a new colleague two things. The handbook says how we work. The badge controls what they’re allowed to do."},{"cue":false,"text":"The handbook is the start of our context. In our project it includes a file called AGENTS.md that says both login tests must pass before review."},{"cue":false,"text":"The badge is enforced by the system. We configure GitHub so a change can’t reach the main codebase until the required checks pass and an engineer approves it. That safeguard holds even if the agent ignores a line in the handbook."}],"steps":[]},{"title":"Context is what we build","time":"5:00–6:30","lines":[{"cue":true,"text":"Let the audience read the six cards. Point to the owner at the bottom of each one."},{"cue":false,"text":"Context is everything the agent needs to know about us to do the job right. A handbook is only one piece."},{"cue":false,"text":"There’s the business knowledge: customers sign in with their email address. Architecture decisions: one shared service handles every login. Team instructions and skills: which tests to run and how. Tests and a definition of done. And live facts, such as today’s ticket and error log."},{"cue":false,"text":"Most of this exists already. It’s in people’s heads, old documents and chat threads. Look at the bottom of each card. Every piece needs an owner, because an agent will follow outdated guidance as confidently as current guidance."},{"cue":true,"text":"Pause."},{"cue":false,"text":"More is not better. A 2026 study of repository instruction files found that they often added more than twenty per cent to the cost without improving success. Agents followed them, including instructions they didn’t need. So we keep context short, specific, owned and tested, and we give the agent only what the task needs."}],"steps":[]},{"title":"Fix the login bug","time":"6:30–9:00","lines":[],"steps":[{"title":"Read the ticket","time":"6:30–6:55","lines":[{"cue":true,"text":"Entering slide 8 shows this first view. Let the monitor come into focus."},{"cue":false,"text":"This is a simulation. The agent has retrieved the Jira report. Typing works. Pasting fails. Could the customer have picked up an extra space when copying the address? The agent now has a theory to test."}],"steps":[]},{"title":"Gather context","time":"6:55–7:20","lines":[{"cue":true,"text":"Advance to the open book. Point to the highlighted rule."},{"cue":false,"text":"The agent reads our instructions. Both login tests must pass before review. One checks for a space after the address. The other checks for a space before it. Someone on our team knew that mattered and wrote it down."}],"steps":[]},{"title":"Try a fix","time":"7:20–7:40","lines":[{"cue":true,"text":"Advance to the code editor. Point to the green line."},{"cue":false,"text":"The agent edits the copy in the sandbox. That green line removes spaces from the end of the address. It’s a reasonable first attempt. The agent runs both tests."}],"steps":[]},{"title":"Check the result","time":"7:40–8:05","lines":[{"cue":true,"text":"Advance to the results. Hold on the red cross for three seconds."},{"cue":false,"text":"Would you send this for review? A space at the start still fails. Without our second test, this fix would have looked finished. That test captures a requirement our team has to define and own."}],"steps":[]},{"title":"Revise and retest","time":"8:05–8:30","lines":[{"cue":true,"text":"Advance to two green checks."},{"cue":false,"text":"The agent removes spaces from both ends and reruns the same tests. Both pass. For this pilot I’d allow two attempts, then send the evidence to an engineer."}],"steps":[]},{"title":"Hand off for review","time":"8:30–9:00","lines":[{"cue":true,"text":"Advance to the badge and the pull request. Let “Needs review” remain visible."},{"cue":false,"text":"The agent opens a pull request, which is a proposed change. Both tests passed, and it still says “Needs review.” Did the fix change only the email field, or also how we handle passwords? An engineer answers that, and if it’s a rule we care about, we add it to the context."}],"steps":[]}]},{"title":"Build, buy, or rent?","time":"9:00–10:30","lines":[{"cue":true,"text":"Walk the layers from the bottom up. Finish on the blue layer."},{"cue":false,"text":"Here is the whole architecture on one page. At the bottom we rent the model and the workspace. We buy the coding agent. We reuse connectors. We configure the guardrails."},{"cue":false,"text":"Bought doesn’t mean free. We still choose, set up, pay for and govern all of it. But suppliers will improve those layers without our engineers building them."},{"cue":false,"text":"The blue layer is different. It gets better only when we work on it. And if we keep it in plain documents, skills and tests, we can take most of it with us when we change supplier."}],"steps":[]},{"title":"Fund the context","time":"10:30–12:00","lines":[{"cue":true,"text":"Show the whole office. Point to the four requests, then look at the audience."},{"cue":false,"text":"I’m asking for four things. One pilot, on a recurring task with a named reviewer. One person who owns the context. Time for the team to write down what they know, with a capped budget for tools. And an agreement now on how we’ll judge it."},{"cue":false,"text":"Compare similar tasks with and without the agent. Add the cost of software, computing and people’s time, including preparing context, failed attempts and review. Divide by the number of fixes our engineers accept."},{"cue":false,"text":"I’d expand only if that cost falls, customers get fixes at least as quickly and observed defects don’t rise over a period we agree before we start."},{"cue":false,"text":"Which task has a clear test of success, and who will own what the agent needs to know?"}],"steps":[]}];
   const $ = selector => document.querySelector(selector);
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const number = i => String(i+1).padStart(2,"0");
 let recap = document.body.hasAttribute("data-recap") || location.hash === "#recap";
 const stage = $("#stage");
 const last = slides.length - 1;
+const demo = slides.findIndex(s=>s.name==="A login bug in practice");
 let current = 0, step = 0;
 const providers = {
   openai:["OpenAI","data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+T3BlbkFJPC90aXRsZT48cGF0aCBkPSJNMjIuMjgxOSA5LjgyMTFhNS45ODQ3IDUuOTg0NyAwIDAgMC0uNTE1Ny00LjkxMDggNi4wNDYyIDYuMDQ2MiAwIDAgMC02LjUwOTgtMi45QTYuMDY1MSA2LjA2NTEgMCAwIDAgNC45ODA3IDQuMTgxOGE1Ljk4NDcgNS45ODQ3IDAgMCAwLTMuOTk3NyAyLjkgNi4wNDYyIDYuMDQ2MiAwIDAgMCAuNzQyNyA3LjA5NjYgNS45OCA1Ljk4IDAgMCAwIC41MTEgNC45MTA3IDYuMDUxIDYuMDUxIDAgMCAwIDYuNTE0NiAyLjkwMDFBNS45ODQ3IDUuOTg0NyAwIDAgMCAxMy4yNTk5IDI0YTYuMDU1NyA2LjA1NTcgMCAwIDAgNS43NzE4LTQuMjA1OCA1Ljk4OTQgNS45ODk0IDAgMCAwIDMuOTk3Ny0yLjkwMDEgNi4wNTU3IDYuMDU1NyAwIDAgMC0uNzQ3NS03LjA3Mjl6bS05LjAyMiAxMi42MDgxYTQuNDc1NSA0LjQ3NTUgMCAwIDEtMi44NzY0LTEuMDQwOGwuMTQxOS0uMDgwNCA0Ljc3ODMtMi43NTgyYS43OTQ4Ljc5NDggMCAwIDAgLjM5MjctLjY4MTN2LTYuNzM2OWwyLjAyIDEuMTY4NmEuMDcxLjA3MSAwIDAgMSAuMDM4LjA1MnY1LjU4MjZhNC41MDQgNC41MDQgMCAwIDEtNC40OTQ1IDQuNDk0NHptLTkuNjYwNy00LjEyNTRhNC40NzA4IDQuNDcwOCAwIDAgMS0uNTM0Ni0zLjAxMzdsLjE0Mi4wODUyIDQuNzgzIDIuNzU4MmEuNzcxMi43NzEyIDAgMCAwIC43ODA2IDBsNS44NDI4LTMuMzY4NXYyLjMzMjRhLjA4MDQuMDgwNCAwIDAgMS0uMDMzMi4wNjE1TDkuNzQgMTkuOTUwMmE0LjQ5OTIgNC40OTkyIDAgMCAxLTYuMTQwOC0xLjY0NjR6TTIuMzQwOCA3Ljg5NTZhNC40ODUgNC40ODUgMCAwIDEgMi4zNjU1LTEuOTcyOFYxMS42YS43NjY0Ljc2NjQgMCAwIDAgLjM4NzkuNjc2NWw1LjgxNDQgMy4zNTQzLTIuMDIwMSAxLjE2ODVhLjA3NTcuMDc1NyAwIDAgMS0uMDcxIDBsLTQuODMwMy0yLjc4NjVBNC41MDQgNC41MDQgMCAwIDEgMi4zNDA4IDcuODcyem0xNi41OTYzIDMuODU1OEwxMy4xMDM4IDguMzY0IDE1LjExOTIgNy4yYS4wNzU3LjA3NTcgMCAwIDEgLjA3MSAwbDQuODMwMyAyLjc5MTNhNC40OTQ0IDQuNDk0NCAwIDAgMS0uNjc2NSA4LjEwNDJ2LTUuNjc3MmEuNzkuNzkgMCAwIDAtLjQwNy0uNjY3em0yLjAxMDctMy4wMjMxbC0uMTQyLS4wODUyLTQuNzczNS0yLjc4MThhLjc3NTkuNzc1OSAwIDAgMC0uNzg1NCAwTDkuNDA5IDkuMjI5N1Y2Ljg5NzRhLjA2NjIuMDY2MiAwIDAgMSAuMDI4NC0uMDYxNWw0LjgzMDMtMi43ODY2YTQuNDk5MiA0LjQ5OTIgMCAwIDEgNi42ODAyIDQuNjZ6TTguMzA2NSAxMi44NjNsLTIuMDItMS4xNjM4YS4wODA0LjA4MDQgMCAwIDEtLjAzOC0uMDU2N1Y2LjA3NDJhNC40OTkyIDQuNDk5MiAwIDAgMSA3LjM3NTctMy40NTM3bC0uMTQyLjA4MDVMOC43MDQgNS40NTlhLjc5NDguNzk0OCAwIDAgMC0uMzkyNy42ODEzem0xLjA5NzYtMi4zNjU0bDIuNjAyLTEuNDk5OCAyLjYwNjkgMS40OTk4djIuOTk5NGwtMi41OTc0IDEuNDk5Ny0yLjYwNjctMS40OTk3WiIvPjwvc3ZnPg=="], anthropic:["Anthropic","data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QW50aHJvcGljPC90aXRsZT48cGF0aCBkPSJNMTcuMzA0MSAzLjU0MWgtMy42NzE4bDYuNjk2IDE2LjkxOEgyNFptLTEwLjYwODIgMEwwIDIwLjQ1OWgzLjc0NDJsMS4zNjkzLTMuNTUyN2g3LjAwNTJsMS4zNjkzIDMuNTUyOGgzLjc0NDJMMTAuNTM2MyAzLjU0MDlabS0uMzcxMiAxMC4yMjMyIDIuMjkxNC01Ljk0NTYgMi4yOTE0IDUuOTQ1NloiLz48L3N2Zz4="],
@@ -1111,7 +1233,7 @@ function aim([x,y,w,h],animate=true) {
   const ratio=Math.max(1,world.clientWidth)/Math.max(1,world.clientHeight);
   // Keep the edge of a close-up between objects, even on a wide projector.
   const extent=Math.max(w,h*ratio);
-  const closeUp=current===5 || current===6;
+  const closeUp=current>=5 && current<=demo;
   const dest=[x,y,extent,closeUp?(1-w/extent)*50:0,closeUp?(1-h*ratio/extent)*50:0];
   const set=([cx,cy,width,insetX,insetY])=>{
     camera=[cx,cy,width,insetX,insetY];
@@ -1138,13 +1260,13 @@ narrow.addEventListener("change",()=>{refresh();pointCamera(false)});
 const monitor = [178,62,136,104];
 const sequence = [
   {title:"Read the ticket", text:"A customer can’t sign in after pasting an email address. The agent reads the Jira report.", shot:"issue", cam:monitor},
-  {title:"Read the handbook", text:"The agent checks AGENTS.md.", rule:"Both login tests must pass before review.",
+  {title:"Gather context", text:"The agent checks AGENTS.md, our team’s instructions.", rule:"Both login tests must pass before review.",
     shot:"handbook", cam:[32,48,162,148]},
   {title:"Try a fix", text:"The agent removes spaces at the end of the address and runs both tests in the sandbox.",
     shot:"edit", cam:monitor},
-  {title:"Check the result", text:"One test fails. What if the space comes first?", shot:"fail", cam:monitor},
+  {title:"Check the result", text:"One test fails. Our context caught a fix that looked right.", shot:"fail", cam:monitor},
   {title:"Revise and retest", text:"The agent removes spaces at both ends. Both tests pass.", shot:"pass", cam:monitor},
-  {title:"Hand off for review", text:"The agent’s badge lets it open a pull request. Only an engineer can approve the fix.",
+  {title:"Hand off for review", text:"The agent’s badge lets it open a pull request. Our rules require an engineer to approve it.",
     shot:"reviewer", cam:[90,52,312,202]}
 ];
 
@@ -1175,8 +1297,8 @@ function labelScene(beat) {
 const layers=[...world.querySelectorAll("[data-from]")];
 function pointCamera(animate=true) {
   const s=slides[current];
-  const beat=current===6 ? sequence[step] : null;
-  world.dataset.shot=beat?.shot ?? (current===7?"reviewer":current>=4?"issue":"");
+  const beat=current===demo ? sequence[step] : null;
+  world.dataset.shot=beat?.shot ?? (current===last?"reviewer":current>=4?"issue":"");
   world.dataset.scene=current;
   world.classList.toggle("expanded",current>=4);
   layers.forEach(g=>g.classList.toggle("visible",current>=+g.dataset.from && current<=+(g.dataset.through??last)));
@@ -1208,8 +1330,8 @@ function cover(s){
 }
 
 function concept(s){
-  const tiers=s.tiers ? `<div class="tiers" aria-label="Illustrative tasks and costs">${s.tiers.map(([name,cost,task])=>
-    `<div><span class="animal ${name.toLowerCase()}"></span><b>${name} <small>${cost}</small></b><span>${task}</span></div>`).join("")}</div>`:"";
+  const tiers=s.tiers ? `<div class="tiers" aria-label="Illustrative tasks and costs">${s.tiers.map(([animal,size,cost,task])=>
+    `<div><span class="animal ${animal}"></span><b>${size} <small>${cost}</small></b><span>${task}</span></div>`).join("")}</div>`:"";
   const description=recap ? s.recap : s.line;
   return `<div class="eyebrow">${s.label}</div><h1>${s.title}</h1>
     <p>${current===4 && narrow.matches ? description.replace("on the wall","below") : description}</p>${tiers}`;
@@ -1223,20 +1345,29 @@ function simulation(){
 
 function summary(s){
   const rows=[
-    ["Rent","Model access and a cloud workspace"],
-    ["Buy","A coding agent with a harness"],
-    ["Reuse","Connectors for company systems"],
-    ["Build","Our playbooks and approval rules"]
+    ["Pilot","One recurring task and one named reviewer"],
+    ["Owner","One person accountable for the context"],
+    ["Budget","Team time to write it, plus a capped tool spend"],
+    ["Measure","Cost per accepted fix, delivery time and defects"]
   ];
   return `<div class="eyebrow">${s.label}</div><h1>${s.title}</h1>
-    <p>${recap?s.recap:"What does each accepted fix cost, including review?"}</p>
-    <dl class="plan">${rows.map(([verb,detail])=>`<div><dt>${verb}</dt><dd>${detail}</dd></div>`).join("")}</dl>`;
+    <p>${recap?s.recap:s.line}</p>
+    <dl class="plan">${rows.map(([term,detail])=>`<div><dt>${term}</dt><dd>${detail}</dd></div>`).join("")}</dl>`;
 }
+
+const diagrams = {
+  context: ()=>`<ul class="sources">${contextSources.map(([symbol,name,example,owner])=>
+      `<li>${icon(symbol)}<b>${name}</b><span>${example}</span><small>${owner}</small></li>`).join("")}</ul>
+    <ol class="flow"><li>What we know</li><li>Only what this task needs</li><li>The agent</li></ol>
+    <p class="principle">Short · Specific · Owned · Tested</p>`,
+  stack: ()=>`<ol class="stack">${architecture.map(([verb,layer,examples,job])=>
+      `<li data-verb="${verb}"><strong>${verb}</strong><b>${layer}</b><span>${examples}</span><small>${job}</small></li>`).join("")}</ol>`
+};
 
 function examples(s) {
   $("#examples").dataset.count=s.examples.length;
   if (!s.examples.length || (current===4 && !narrow.matches)) return "";
-  const labels=["","Model examples","Coding agents","Sandboxes","Connected tools","Team guidance","Example workflow"];
+  const labels=["","Model examples","Coding agents","Sandboxes","Connected tools","Team guidance","","Example workflow"];
   return `<span class="caption">${recap?'Explore examples':labels[current]}</span>`+s.examples.map(({provider:id,name:text},i)=>{
     const [company,src]=providers[id];
     const label=`<img alt="" src="${src}"><span>${text}<small>${company}</small></span>`;
@@ -1263,7 +1394,9 @@ function refresh(){
   $("#mode span").textContent=recap?"Present":"Recap";
   $("#mode .icon use").setAttribute("href",recap?"#i-Play":"#i-BookOpen");
   $("#again").innerHTML=recap ? icon("RotateCcw")+"Replay" : icon("BookOpen")+"Start recap";
-  $("#copy").innerHTML=current===0?cover(s):current===last?summary(s):current===6?simulation():concept(s);
+  $("#copy").innerHTML=current===0?cover(s):current===last?summary(s):current===demo?simulation():concept(s);
+  stage.dataset.diagram=s.diagram ?? "";
+  $("#diagram").innerHTML=diagrams[s.diagram]?.() ?? "";
   $("#examples").innerHTML=examples(s);
   pointCamera();
 }
@@ -1276,8 +1409,8 @@ function showStep(i){
   $("#announce").textContent=[beat.title+".",beat.text,beat.rule].join(" ");
 }
 function advance(dir){
-  if(current===6 && step+dir>=0 && step+dir<sequence.length) return showStep(step+dir);
-  if(current===last && dir===-1) return go(6,sequence.length-1);
+  if(current===demo && step+dir>=0 && step+dir<sequence.length) return showStep(step+dir);
+  if(current===demo+1 && dir===-1) return go(demo,sequence.length-1);
   go(current+dir);
 }
 

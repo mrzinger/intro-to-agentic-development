@@ -194,8 +194,7 @@
    </g>
    <g class="layer" data-from="5" data-part="guidance" data-pin="-55 -17">
     <path d="M-34 0L-81 -45H-91"/>
-    <text x="-119" y="-65">Instructions</text>
-    <text x="-119" y="-45">&amp; skills</text>
+    <text x="-119" y="-48">Context</text>
    </g>
    <g class="layer" data-from="5" data-part="badge" data-pin="95 -26">
     <path d="M89 -4L111 -31"/>

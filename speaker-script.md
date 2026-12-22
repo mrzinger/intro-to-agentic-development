@@ -1,147 +1,139 @@
 # Anatomy of an AI agent
 
-**Speaker script · 12 minutes · 8 slides**
+**Speaker script · 12 minutes · 10 slides**
 
 Open index.html on the presentation screen. Keep this script on a separate device or print it. The italic lines are stage directions. The times are rehearsal targets.
 
-Begin on slide 1. Click, press Space or use the right arrow to advance. Slide 7 opens on the ticket. Advance five more times to reach the handoff, then once for the closing slide. Keep Notes closed while presenting because the audience can see them.
+Begin on slide 1. Click, press Space or use the right arrow to advance. Slide 8 opens on the ticket. Advance five more times to reach the handoff, then twice for the architecture and the closing request. Keep Notes closed while presenting because the audience can see them.
 
-## 1. Anatomy of an AI agent · 0:00–1:00
+The one message to land is this: buy or rent the machinery, and put our effort into context.
 
-*Begin on the brain. Read the customer’s words aloud.*
+## 1. Build the context · 0:00–0:45
 
-“I can sign in when I type my email address. When I paste the very same address, the app says it’s wrong.”
+*Begin on the brain. Lead with the answer.*
 
-Your support team gets that message on Monday. How far would you trust an AI agent to go? Investigate the problem? Change the code? Release the fix to customers?
+Here is the recommendation before the explanation. Most of what an AI agent needs can be bought or rented today. What nobody can sell us is context: what our company knows, how we work and what “done” means here. That’s where I want our effort to go.
 
-*Pause for three seconds.*
+To show why, we’ll follow one agent as it fixes a customer’s login bug. “I can sign in when I type my email address. When I paste the very same address, the app says it’s wrong.”
 
-An AI agent can choose a step, use a tool and change course based on the result. In software development, that could mean revising a fix after a failed test.
+## 2. The brain · 0:45–1:30
 
-We’ll ask the agent to prepare a tested fix for review. We’ll buy a coding tool, rent computing capacity and decide what to build ourselves. One subscription may cover several of those choices.
+*Point to the animals as you compare the three jobs.*
 
-## 2. The brain · 1:00–2:30
+The brain is a large language model, or LLM. It reads the complaint and suggests what to try next. It’s a capable guesser that knows nothing about our company unless we tell it.
 
-*Point to the animals as you compare the three jobs. Keep the examples separate from the cost comparison.*
+Models come in sizes. A small one can sort a support queue. A larger, more expensive one may be worth it for a bug that’s hard to trace. The dollar signs are illustrative.
 
-The brain is a large language model, or LLM. Give it that customer’s message and it might suggest looking for an extra space in the pasted address. That’s a promising guess. We still need a way to check it.
+We don’t train this. We rent it, and when our coding tool supports several models we can switch.
 
-How much thinking do we want to pay for? Imagine a hundred messages like this in the support queue. The rat represents a small, fast model that could sort them by topic. The cat might write a test for this particular bug. The monkey represents a more expensive option we might try when the cause is hard to trace.
-
-The dollar signs are illustrative. The animals don’t correspond to the three suppliers below.
-
-When our coding tool supports several models, we can swap the brain without replacing the rest of the worker. I’d give two candidates the same set of past tickets and see how many fixes an engineer accepts. A cheaper model can cost more per fix if an engineer spends half an hour correcting each result.
-
-## 3. The body · 2:30–4:00
+## 3. The body · 1:30–2:30
 
 *Trace the path from the brain to “Run tests” and back.*
 
-Imagine hiring someone who can tell you exactly which test to run, but has no way to run it. That’s where we are with the model on its own.
+A model on its own can tell you which test to run, but it can’t run it. Tools let it read files, edit them and run tests. The harness coordinates them.
 
-Now we give our worker eyes and hands. One tool reads a file. Another edits it. A third runs a test. The nervous system that coordinates them is called the harness.
+The model asks to run the login test. The harness checks that the action is allowed, runs it and returns the result. If the test fails, the model uses that evidence to choose a different step.
 
-Here’s one round trip. The model asks to run the login test. The harness checks that the action is allowed, calls the tool and returns the result to the model. If the test fails, the model can use that evidence to choose a different next step.
+This is the part many teams are tempted to build. GitHub Copilot, Codex, Claude Code and others already include it. I’d buy it. We’d build our own only if an essential control were missing, and we were ready to maintain it for years.
 
-We can buy a coding agent such as GitHub Copilot that already includes a harness. I’d build a custom harness only if the products we tried were missing an essential step or control, and the benefit justified maintaining it ourselves.
+## 4. We rent the office · 2:30–3:15
 
-Where can we let it work?
+*Let the room appear. Point to the monitor.*
 
-## 4. We rent the office · 4:00–5:30
+The office is the execution environment: a sandbox, a separate workspace where the agent can edit a copy of the code and run tests. We wouldn’t commission a building for one new colleague, so we rent it.
 
-*Let the room appear. Point to the monitor when you introduce the tools.*
+Our team still decides what goes in the room. For this bug that’s the application code, a test account and the login checks. No access to customer records, and the ticket is cleaned of personal data before the agent sees it.
 
-If one new colleague joined your team, would you commission a new office building? For this pilot, we rent the office.
-
-The office is the execution environment. Here it’s a GitHub Copilot cloud sandbox, a separate workspace where the agent can edit a copy of the code and run tests. The provider looks after the computers. Our team decides what goes in the room.
-
-For this login problem, we’ll give it the application code, a test account and a way to run the login checks. It can do the job without access to real customer records.
-
-Watch the monitor as we go. It lets us see which tool is in use and what comes back. The software can receive those results directly.
-
-If we already operate a suitable internal platform, we could run the workspace there. The business question is who will keep it running, and what that will cost.
-
-There’s still something missing from the desk. Where does the work come from?
-
-## 5. Connected tools · 5:30–6:30
+## 5. Connected tools · 3:15–4:00
 
 *Follow the connection from Jira through the blue MCP box to the monitor.*
 
-Our support team keeps bug reports in Jira. How can the agent read the ticket without someone copying it over?
+The bug report is in Jira. The Model Context Protocol, or MCP, is a common way for an agent to ask another system for information or an action.
 
-The blue box stands for the Model Context Protocol, or MCP. It’s a common way for the agent to ask a connected system for information or an action. Here an MCP server offers a tool to look up a Jira ticket. There’s the report on our monitor.
+Connectors for Jira, GitHub and SharePoint already exist, so we reuse them and control what each one may access. We’d build one only where no suitable connector exists, typically for a system only we have.
 
-The other names on the wall show possible connections. Each one needs its own access rules. We can reuse an existing connector for GitHub. If a vital system exists only inside our company, that might be the one connector worth building.
+So far we haven’t built anything. Every competitor can buy the same office.
 
-Who decides which doors this worker can open?
+## 6. Handbook and badge · 4:00–5:00
 
-## 6. Handbook and badge · 6:30–8:00
+*Point to the handbook, then the ID badge.*
 
-*Point to the handbook, then the ID badge. Say “agents dot M D” for AGENTS.md.*
+On day one we give a new colleague two things. The handbook says how we work. The badge controls what they’re allowed to do.
 
-On day one, we give our worker two things. The handbook says how we do the job. The badge controls what the worker is allowed to do.
+The handbook is the start of our context. In our project it includes a file called AGENTS.md that says both login tests must pass before review.
 
-In our project, the handbook includes a file called AGENTS.md. It says both login tests must pass before review. A skill adds a reusable procedure. It might tell the agent how to set up a test account, run the checks and capture the results.
+The badge is enforced by the system. We configure GitHub so a change can’t reach the main codebase until the required checks pass and an engineer approves it. That safeguard holds even if the agent ignores a line in the handbook.
 
-What happens if the agent skips a step?
+## 7. Context is what we build · 5:00–6:30
 
-*Pause. Point back to the badge.*
+*Let the audience read the six cards. Point to the owner at the bottom of each one.*
 
-The badge lets the agent propose a change. We configure GitHub to block that change from reaching the main codebase until the required checks pass and an engineer approves it. That safeguard still works even if the agent misses a line in the handbook.
+Context is everything the agent needs to know about us to do the job right. A handbook is only one piece.
 
-That’s work our team owns even when we buy the software. Let’s see how those choices play out with our customer’s login problem.
+There’s the business knowledge: customers sign in with their email address. Architecture decisions: one shared service handles every login. Team instructions and skills: which tests to run and how. Tests and a definition of done. And live facts, such as today’s ticket and error log.
 
-## 7. Fix the login bug · 8:00–10:30
+Most of this exists already. It’s in people’s heads, old documents and chat threads. Look at the bottom of each card. Every piece needs an owner, because an agent will follow outdated guidance as confidently as current guidance.
 
-### 1. Read the ticket · 8:00–8:25
+*Pause.*
 
-*Entering slide 7 shows this first view. Let the monitor come into focus.*
+More is not better. A 2026 study of repository instruction files found that they often added more than twenty per cent to the cost without improving success. Agents followed them, including instructions they didn’t need. So we keep context short, specific, owned and tested, and we give the agent only what the task needs.
 
-This is a simulation. The agent has retrieved the Jira report. Remember the clue? Typing works. Pasting fails. Could the customer have picked up an extra space when copying the address? The agent now has a theory to test.
+## 8. Fix the login bug · 6:30–9:00
 
-### 2. Read the handbook · 8:25–8:50
+### 1. Read the ticket · 6:30–6:55
+
+*Entering slide 8 shows this first view. Let the monitor come into focus.*
+
+This is a simulation. The agent has retrieved the Jira report. Typing works. Pasting fails. Could the customer have picked up an extra space when copying the address? The agent now has a theory to test.
+
+### 2. Gather context · 6:55–7:20
 
 *Advance to the open book. Point to the highlighted rule.*
 
-The agent reads the handbook. Both login tests must pass before review. One checks for an extra space after the address. The other checks for a space before it. The team’s testing skill shows the agent how to run both checks.
+The agent reads our instructions. Both login tests must pass before review. One checks for a space after the address. The other checks for a space before it. Someone on our team knew that mattered and wrote it down.
 
-### 3. Try a fix · 8:50–9:10
+### 3. Try a fix · 7:20–7:40
 
 *Advance to the code editor. Point to the green line.*
 
-The agent edits the copy in the sandbox. That green line removes spaces from the end of the email address. It’s a reasonable first attempt. The agent runs both tests.
+The agent edits the copy in the sandbox. That green line removes spaces from the end of the address. It’s a reasonable first attempt. The agent runs both tests.
 
-### 4. Check the result · 9:10–9:35
+### 4. Check the result · 7:40–8:05
 
 *Advance to the results. Hold on the red cross for three seconds.*
 
-Would you send this for review? The test for a space at the end passes. The red cross tells us an address with a space at the beginning still fails. The harness returns that result to the model. Now it has a reason to change its approach.
+Would you send this for review? A space at the start still fails. Without our second test, this fix would have looked finished. That test captures a requirement our team has to define and own.
 
-### 5. Revise and retest · 9:35–10:00
+### 5. Revise and retest · 8:05–8:30
 
 *Advance to two green checks.*
 
-The agent removes spaces from both ends of the email address and reruns the same tests. Both pass.
+The agent removes spaces from both ends and reruns the same tests. Both pass. For this pilot I’d allow two attempts, then send the evidence to an engineer.
 
-That’s the agent loop. The result changed the next action. For this pilot, I’d allow two attempts. A second failure would send the evidence to an engineer.
-
-### 6. Hand off for review · 10:00–10:30
+### 6. Hand off for review · 8:30–9:00
 
 *Advance to the badge and the pull request. Let “Needs review” remain visible.*
 
-The badge lets the agent open a pull request in GitHub. That’s a proposed change. Both tests passed, and the screen still says “Needs review.”
+The agent opens a pull request, which is a proposed change. Both tests passed, and it still says “Needs review.” Did the fix change only the email field, or also how we handle passwords? An engineer answers that, and if it’s a rule we care about, we add it to the context.
 
-Here’s a question those tests didn’t cover. Did the fix change only the email field, or did it accidentally change how we handle passwords too?
+## 9. Build, buy, or rent? · 9:00–10:30
 
-## 8. Build, buy, or rent? · 10:30–12:00
+*Walk the layers from the bottom up. Finish on the blue layer.*
 
-*Advance to the whole office. Point to the four choices, then look back at the audience.*
+Here is the whole architecture on one page. At the bottom we rent the model and the workspace. We buy the coding agent. We reuse connectors. We configure the guardrails.
 
-So how far did we go? We delegated the investigation, the edit and the tests. An engineer still decides whether the change goes ahead.
+Bought doesn’t mean free. We still choose, set up, pay for and govern all of it. But suppliers will improve those layers without our engineers building them.
 
-Look at the office we put together. We rent model access and a workspace. We buy a coding agent. We reuse the connections to our company systems. We build our own procedures and set the rules for approval.
+The blue layer is different. It gets better only when we work on it. And if we keep it in plain documents, skills and tests, we can take most of it with us when we change supplier.
 
-Here’s how I’d decide whether to expand the pilot. Compare similar bugs with and without the agent. For each group, add the cost of software, computing and people’s time, including failed attempts and review. Divide by the number of fixes our engineers accept.
+## 10. Fund the context · 10:30–12:00
 
-I’d expand only if the cost per accepted fix falls, customers get fixes at least as quickly and we see no increase in defects after release.
+*Show the whole office. Point to the four requests, then look at the audience.*
 
-I’d start with one recurring task and one named reviewer. Which task on your team has a clear test of success and a person ready to take responsibility for the result?
+I’m asking for four things. One pilot, on a recurring task with a named reviewer. One person who owns the context. Time for the team to write down what they know, with a capped budget for tools. And an agreement now on how we’ll judge it.
+
+Compare similar tasks with and without the agent. Add the cost of software, computing and people’s time, including preparing context, failed attempts and review. Divide by the number of fixes our engineers accept.
+
+I’d expand only if that cost falls, customers get fixes at least as quickly and observed defects don’t rise over a period we agree before we start.
+
+Which task has a clear test of success, and who will own what the agent needs to know?
