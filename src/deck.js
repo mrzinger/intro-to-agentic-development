@@ -4,6 +4,7 @@ const number = i => String(i+1).padStart(2,"0");
 let recap = document.body.hasAttribute("data-recap") || location.hash === "#recap";
 const stage = $("#stage");
 const last = slides.length - 1;
+const connections = slides.findIndex(s=>s.name==="Connections to other systems");
 const demo = slides.findIndex(s=>s.name==="A login bug in practice");
 let current = 0, step = 0;
 const providers = {
@@ -18,13 +19,15 @@ const providers = {
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const world = $("#world");
 const frame = $("#viewport");
-let camera, flight;
+let camera, flight, frameWidth, frameHeight;
 function aim([x,y,w,h],animate=true) {
   cancelAnimationFrame(flight);
-  const ratio=Math.max(1,world.clientWidth)/Math.max(1,world.clientHeight);
+  frameWidth=world.clientWidth;
+  frameHeight=world.clientHeight;
+  const ratio=Math.max(1,frameWidth)/Math.max(1,frameHeight);
   // Keep the edge of a close-up between objects, even on a wide projector.
   const extent=Math.max(w,h*ratio);
-  const closeUp=current>=5 && current<=demo;
+  const closeUp=current>connections && current<=demo;
   const dest=[x,y,extent,closeUp?(1-w/extent)*50:0,closeUp?(1-h*ratio/extent)*50:0];
   const set=([cx,cy,width,insetX,insetY])=>{
     camera=[cx,cy,width,insetX,insetY];
@@ -48,17 +51,28 @@ function aim([x,y,w,h],animate=true) {
 
 const narrow = matchMedia("(max-width:600px) and (max-aspect-ratio:11/10)");
 narrow.addEventListener("change",()=>{refresh();pointCamera(false)});
-const monitor = [178,62,136,104];
+const monitor = [192,71,188,127];
 const sequence = [
-  {title:"Read the ticket", text:"A customer can’t sign in after pasting an email address. The agent reads the Jira report.", shot:"issue", cam:monitor},
+  {title:"Assign the task", text:"An engineer starts a cloud session in the GitHub Copilot app. GitHub creates the workspace where the agent runs.",
+    dialogue:["Engineer", "Fix login bug AUTH-42.", "Agent", "I’ll open AUTH-42 in Jira."], shot:"request", mark:"Phone", label:"Assign task", cam:phoneCam},
+  {title:"Read the ticket", text:"The agent reads AUTH-42 in Jira. The customer can sign in by typing an email address, but pasting it fails.",
+    caption:"The agent calls a <strong>tool</strong> through an <strong>MCP server</strong> to fetch the ticket.",
+    alt:"Jira ticket AUTH-42, Login failed", shot:"issue", mark:"FileSearch", label:"Read ticket", cam:monitor},
   {title:"Gather context", text:"The agent checks AGENTS.md, our team’s instructions.", rule:"Both login tests must pass before review.",
-    shot:"handbook", cam:[32,48,162,148]},
+    caption:"The handbook gives the agent <strong>context</strong> about which tests to run.",
+    alt:"The robot reads the team handbook", shot:"handbook", mark:"BookOpen", label:"Get context", cam:[32,52,184,162]},
   {title:"Try a fix", text:"The agent removes spaces at the end of the address and runs both tests in the sandbox.",
-    shot:"edit", cam:monitor},
-  {title:"Check the result", text:"One test fails. Our context caught a fix that looked right.", shot:"fail", cam:monitor},
-  {title:"Revise and retest", text:"The agent removes spaces at both ends. Both tests pass.", shot:"pass", cam:monitor},
-  {title:"Hand off for review", text:"The agent’s badge lets it open a pull request. Our rules require an engineer to approve it.",
-    shot:"reviewer", cam:[90,52,312,202]}
+    caption:"The <strong>LLM</strong> proposes a fix. <strong>Tools</strong> edit the code and run tests in the <strong>agent workspace</strong>.",
+    alt:"Code editor showing email = email.trimEnd()", shot:"edit", mark:"CodeXml", label:"Try a fix", cam:monitor},
+  {title:"Check the result", text:"The test for a trailing space passes. The test for a leading space fails.",
+    caption:"The <strong>harness</strong> sends the test results back to the <strong>LLM</strong>.",
+    alt:"A check mark for trailing space and a cross for leading space", shot:"fail", mark:"ListChecks", label:"Check tests", cam:monitor},
+  {title:"Revise and retest", text:"The agent removes spaces at both ends. Both tests pass.",
+    caption:"The <strong>LLM</strong> revises the fix. <strong>Tools</strong> apply it and rerun the tests.",
+    alt:"Check marks for both login tests", shot:"pass", mark:"RefreshCw", label:"Retest", cam:monitor},
+  {title:"Hand off for review", text:"The agent opens a pull request. An engineer checks the code and test results before deciding whether to approve it.",
+    caption:"The agent’s <strong>permissions</strong> let it request a review. Only an <strong>engineer</strong> can approve.",
+    alt:"The robot presents a pull request marked Needs review to a human engineer", shot:"reviewer", mark:"GitPullRequest", label:"Get review", cam:[170,52,476,176]}
 ];
 
 // Read the component names from their SVG callouts so both views stay in sync.
@@ -67,20 +81,18 @@ const parts=[...world.querySelectorAll("[data-part]")].map((group,i)=>{
   const [x,y]=group.dataset.pin.split(" ");
   group.insertAdjacentHTML("beforeend",`<g class="pin" transform="translate(${x} ${y})">
     <circle r="19"/><text y="9">${i+1}</text></g>`);
-  return {name,from:+group.dataset.from,id:group.dataset.part};
+  return {name,from:+group.dataset.from};
 });
-const activeParts={
-  issue:["mcp","tools"], handbook:["guidance"], edit:["tools","sandbox"],
-  fail:["harness","tools"], pass:["model","tools"], reviewer:["badge"]
-};
 function labelScene(beat) {
   const compact = current>=3 && !beat && frame.clientWidth < (current===3?355:500);
   world.classList.toggle("compact",compact);
   const names=parts.filter(part=>part.from<=current);
-  const active=activeParts[beat?.shot] ?? [];
-  $("#component-key").innerHTML=compact || beat ? names.map(({id,name},i)=>
-    `<span class="${active.includes(id)?"active":""}">${compact?`<b>${i+1}</b>`:""}${name}</span>`
+  const key=$("#component-key");
+  key.setAttribute("aria-label",beat ? "How this step works" : "Agent components");
+  key.innerHTML=beat ? stepCaption(beat) : compact ? names.map(({name},i)=>
+    `<span><b>${i+1}</b>${name}</span>`
   ).join("") : "";
+  if(beat) return beat.alt;
   return names.map(p=>p.name).join(", ");
 }
 
@@ -89,11 +101,11 @@ const layers=[...world.querySelectorAll("[data-from]")];
 function pointCamera(animate=true) {
   const s=slides[current];
   const beat=current===demo ? sequence[step] : null;
-  world.dataset.shot=beat?.shot ?? (current===last?"reviewer":current>=4?"issue":"");
+  world.dataset.shot=beat?.shot ?? (current===last?"reviewer":current===connections?"issue":"");
   world.dataset.scene=current;
-  world.classList.toggle("expanded",current>=4);
+  world.classList.toggle("expanded",current>=connections);
   layers.forEach(g=>g.classList.toggle("visible",current>=+g.dataset.from && current<=+(g.dataset.through??last)));
-  const interactive=recap && current===4 && !narrow.matches;
+  const interactive=recap && current===connections && !narrow.matches;
   world.setAttribute("role",interactive?"group":"img");
   world.querySelectorAll("[data-tool]").forEach(tool=>{
     if(interactive){
@@ -108,24 +120,36 @@ function pointCamera(animate=true) {
     }
   });
   const labels=labelScene(beat);
-  const subject=current===4?"Jira ticket arriving through MCP from the company tools panel":beat?.title ?? s.name;
-  world.setAttribute("aria-label",subject+". "+(labels || (current===2?"LLM, harness and tools":"LLM")));
+  let subject=beat?.title ?? s.name;
+  if(world.querySelector(".terminal-label.visible")) subject="The robot uses its tools to run commands in the workspace terminal";
+  if(current===connections) subject="The agent reads a Jira bug report through MCP";
+  const dialogue=beat?.dialogue ?? s.dialogue;
+  const exchange=world.querySelector(".conversation");
+  exchange.classList.toggle("visible",Boolean(dialogue));
+  if(dialogue) exchange.querySelectorAll("text").forEach((el,i)=>el.textContent=dialogue[i]);
+  const caption=dialogue ? exchange : world.querySelector(".anatomy.visible");
+  const detail=caption ? [...caption.querySelectorAll("text")].map(t=>t.textContent).join(" ") : labels || (current===0 ? "Full robot with a brain, wiring and gripper hands" : "LLM");
+  world.setAttribute("aria-label",subject+". "+detail);
   aim(beat?.cam ?? s.cam,animate);
 }
-new ResizeObserver(()=>pointCamera(false)).observe(frame);
+// Changing slides can resize the scene. Only reframe if the new size
+// was not already accounted for when the camera move began.
+new ResizeObserver(()=>{
+  if (world.clientWidth!==frameWidth || world.clientHeight!==frameHeight) pointCamera(false);
+}).observe(world);
 
 function cover(s){
-  return `<div class="eyebrow">${s.label}</div><h1>${s.title}</h1><p>${recap?s.recap:s.line}</p>
+  return `<h1>${s.name}</h1>
    <div class="start"><button class="primary" data-command="next">${recap?'Start recap':'Start presentation'} ${icon('ArrowRight')}</button>
    ${recap?'':`<span>${icon('Clock3')} 12 min</span>`}</div>`;
 }
 
 function concept(s){
   const tiers=s.tiers ? `<div class="tiers" aria-label="Illustrative tasks and costs">${s.tiers.map(([animal,size,cost,task])=>
-    `<div><span class="animal ${animal}"></span><b>${size} <small>${cost}</small></b><span>${task}</span></div>`).join("")}</div>`:"";
+    `<div>${icon(animal)}<b>${size} <small>${cost}</small></b><span>${task}</span></div>`).join("")}</div>`:"";
   const description=recap ? s.recap : s.line;
   return `<div class="eyebrow">${s.label}</div><h1>${s.title}</h1>
-    <p>${current===4 && narrow.matches ? description.replace("on the wall","below") : description}</p>${tiers}`;
+    <p>${current===connections && narrow.matches ? description.replace("on the wall","below") : description}</p>${tiers}`;
 }
 
 function simulation(){
@@ -151,27 +175,57 @@ const diagrams = {
       `<li>${icon(symbol)}<b>${name}</b><span>${example}</span><small>${owner}</small></li>`).join("")}</ul>
     <ol class="flow"><li>What we know</li><li>Only what this task needs</li><li>The agent</li></ol>
     <p class="principle">Short · Specific · Owned · Tested</p>`,
-  stack: ()=>`<ol class="stack">${architecture.map(([verb,layer,examples,job])=>
-      `<li data-verb="${verb}"><strong>${verb}</strong><b>${layer}</b><span>${examples}</span><small>${job}</small></li>`).join("")}</ol>`
+  stack: ()=>`<ol class="stack">${architecture.map(([symbol,verb,layer,examples,job])=>
+      `<li data-verb="${verb}"><strong>${verb}</strong><b>${icon(symbol)}${layer}</b><span>${examples}</span><small>${job}</small></li>`).join("")}</ol>`
 };
 
+function workflowIcon(item) {
+  return item.icon ? icon(item.icon) : `<img alt="" src="${providers[item.provider][1]}">`;
+}
+// Keep the cloud setup and the recap resources with the step they explain.
+function stepCaption(beat) {
+  const setup=beat.shot==="request";
+  const caption=beat.caption ? `<p>${beat.caption}</p>` : "";
+  if(!setup && !recap) return caption;
+  const items=slides[demo].examples.map((item,i)=>{
+    if(!item.shots.includes(beat.shot)) return "";
+    const link=item.action ? `<span class="action">${item.action}</span> ` : "";
+    const node=workflowIcon(item)+item.label;
+    const content=recap
+      ? `<button data-example="${i}" aria-haspopup="dialog" title="About ${item.name}">${node}</button>`
+      : `<div>${node}</div>`;
+    return `<li>${link}${content}</li>`;
+  }).join(" ");
+  return caption+(setup ? `<ol class="setup" aria-label="Cloud session setup">${items}</ol>`
+    : `<ul class="step-links" aria-label="Explore this step">${items}</ul>`);
+}
+function workflow() {
+  return `<ol class="workflow">${sequence.map((beat,i)=>
+    `<li><button data-step="${i}" aria-label="Step ${i+1}. ${beat.title}"${i===step?' aria-current="step"':""}>
+      <span class="mark">${icon(beat.mark)}</span>${beat.label}
+    </button></li>`
+  ).join("")}</ol>`;
+}
 function examples(s) {
   $("#examples").dataset.count=s.examples.length;
-  if (!s.examples.length || (current===4 && !narrow.matches)) return "";
-  const labels=["","Model examples","Coding agents","Sandboxes","Connected tools","Team guidance","","Example workflow"];
-  return `<span class="caption">${recap?'Explore examples':labels[current]}</span>`+s.examples.map(({provider:id,name:text},i)=>{
+  $("#examples").setAttribute("aria-label",current===demo ? "Login fix workflow" : "Product examples");
+  if(current===demo) return workflow();
+  if (!s.examples.length || (current===connections && !narrow.matches)) return "";
+  const labels=["","Model examples","Coding agents","Sandboxes","Interfaces","Connected tools","Team guidance"];
+  return `<span class="caption">${recap?'Explore examples':labels[current]}</span>`+s.examples.map(({provider:id,name:text,access},i)=>{
     const [company,src]=providers[id];
-    const label=`<img alt="" src="${src}"><span>${text}<small>${company}</small></span>`;
+    const label=`<img alt="" src="${src}"><span>${text}<small>${access ?? company}</small></span>`;
     return recap
       ? `<button class="example" data-example="${i}" title="About ${text}" aria-haspopup="dialog">${label}${icon("ChevronRight")}</button>`
       : `<div class="example">${label}</div>`;
   }).join("");
 }
 function showExample(i) {
-  const {provider,name,ref,detail}=slides[current].examples[i];
-  const [company,src]=providers[provider];
+  const item=slides[current].examples[i];
+  const {provider,name,ref,detail}=item;
+  const company=provider ? providers[provider][0] : "Login fix workflow";
   const [source,url]=references[ref];
-  $("#example-title").innerHTML=`<img alt="" src="${src}">${name}`;
+  $("#example-title").innerHTML=workflowIcon(item)+name;
   $("#example-detail").innerHTML=`<div class="eyebrow">${company}</div><p>${detail}</p><a href="${url}" rel="noopener noreferrer" target="_blank">${source} ${icon('ArrowUpRight')}</a>`;
   $("#example-info").showModal();
 }
@@ -197,7 +251,7 @@ function showStep(i){
   if ($("#notes").open) renderNotes();
   else stage.focus({preventScroll:true});
   const beat=sequence[step];
-  $("#announce").textContent=[beat.title+".",beat.text,beat.rule].join(" ");
+  $("#announce").textContent=[beat.title+".",beat.text,beat.rule,$("#component-key").textContent].join(" ");
 }
 function advance(dir){
   if(current===demo && step+dir>=0 && step+dir<sequence.length) return showStep(step+dir);
@@ -302,6 +356,10 @@ document.addEventListener("click",event=>{
   if (!button || button.disabled) return;
   const data=button.dataset;
   if ("example" in data) showExample(+data.example);
+  else if ("step" in data) {
+    showStep(+data.step);
+    if(event.detail===0) $("#examples [aria-current]").focus({preventScroll:true});
+  }
   else if (data.command) commands[data.command]();
   else if ("go" in data) go(+data.go);
 

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-Phone" viewBox="-34 -34 68 68">
+    <use href="#phone-icon" stroke-width="5"/>
+  </symbol>
+  <symbol id="i-Agent" viewBox="0 0 24 24">
+    <rect x="4" y="3" width="16" height="18" rx="5"/>
+    <path d="M4 10Q0 10 2 16H4M20 10Q24 10 22 16H20M9 8H15"/>
+    <rect x="7" y="12" width="10" height="5" rx="2"/>
+  </symbol>
+  <symbol id="i-Reviewer" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="5"/>
+    <path d="M3 21C3 12 21 12 21 21Z"/>
+  </symbol>
+  <!-- Small, medium and large model examples. -->
+  <symbol id="i-rat" viewBox="0 0 40 40">
+    <path d="M10 19C0 16 4 2 13 5Q17 6 18 11H22C24 0 37 4 35 13Q34 18 30 19C30 24 24 35 20 35S10 24 10 19Z"/>
+    <path d="M16 20V21M24 20V21M18 29H22L20 31ZM10 26L4 25M12 29L6 31M30 26L36 25M28 29L34 31"/>
+  </symbol>
+  <symbol id="i-cat" viewBox="0 0 40 40">
+    <path d="M6 17L7 5L16 11Q20 10 24 11L33 5L34 17C39 41 1 41 6 17Z"/>
+    <path d="M14 19V21M26 19V21M18 24H22L20 26ZM15 28Q18 30 20 26Q22 30 25 28M10 24L3 23M10 27L4 29M30 24L37 23M30 27L36 29"/>
+  </symbol>
+  <symbol id="i-monkey" viewBox="0 0 40 40">
+    <path d="M7 15C9 1 31 1 33 15C40 14 40 26 33 25C30 39 10 39 7 25C0 26 0 14 7 15Z"/>
+    <path d="M20 14C14 8 8 15 12 22C6 38 34 38 28 22C32 15 26 8 20 14ZM16 19V20M24 19V20M17 26Q20 29 23 26"/>
+  </symbol>
+  <symbol id="i-Model" viewBox="-23 -23 46 46">
+    <use href="#brain"/>
+  </symbol>
+</svg>

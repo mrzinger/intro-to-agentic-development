@@ -1,65 +1,97 @@
 <svg id="world" xmlns="http://www.w3.org/2000/svg" aria-label="An AI agent at work" role="img" viewBox="-54 -40 310 200">
  <defs>
-  <image id="worker" x="-48" y="-15" width="160" height="240" href="worker.webp"/>
-  <clipPath id="legs"><rect x="-48" y="106" width="160" height="120"/></clipPath>
-  <path id="cable" d="M352 58H328Q316 58 316 70V105H265V76Q265 64 253 64H236"/>
-    <g id="cloud"><path fill="white" d="M0 0a10 10 0 0 1 11-10a14 14 0 0 1 27 3a9 9 0 0 1 12 7Z"/></g>
-
+  <!-- The same pen drawing appears on the cover, in the agent and in the stack. -->
+  <path id="hemisphere" d="M0 -12C0 -18 -6 -18 -11 -14Q-16 -12 -15 -7Q-21 -4 -19 2Q-22 7 -18 11Q-19 16 -14 19C-10 26 0 24 0 16
+    M-15 -7Q-9 -9 -7 -3M-11 -14Q-8 -15 -6 -12M-14 -1C-14 5 -8 7 -5 3M-10 5Q-11 8 -14 8M-18 11Q-16 13 -14 13M-7 18Q-7 14 -11 14Q-11 10 -7 10"/>
+  <g id="brain" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -3)">
+   <use href="#hemisphere"/><use href="#hemisphere" transform="scale(-1 1)"/>
+   <path d="M0 -12V16M0 -5Q0 -8 -3 -8M0 0Q0 -4 3 -4M0 15Q0 11 3 10"/>
+  </g>
+  <g id="browser-bar" fill="currentColor">
+   <circle cx="103" cy="27" r="1.8"/><circle cx="109" cy="27" r="1.8"/><circle cx="115" cy="27" r="1.8"/>
+   <rect x="123" y="24" width="84" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/>
+   <path d="M95 34H213" stroke="currentColor" stroke-width="1.6"/>
+  </g>
+  <!-- Robot parts are mirrored around the centre line at x=32. -->
+  <g id="arm">
+   <path d="M-23 56Q-36 54 -38 67L-42 76L-51 66L-63 78L-44 99Q-33 109 -26 99L-19 83Z"/>
+   <path d="M-51 68L-50 59L-57 52L-61 61L-75 61L-79 54Q-86 63 -77 71L-60 76Z"/>
+  </g>
+  <g id="head">
+   <rect x="-10" y="37" width="20" height="22" rx="3"/>
+   <rect x="-37" y="7" width="74" height="22" rx="5"/>
+   <rect x="-29" y="-19" width="58" height="63" rx="11"/>
+   <rect x="-23" y="15" width="46" height="21" rx="9" fill="currentColor" stroke="none"/>
+   <path d="M-10 23V28M10 23V28" stroke="white" stroke-width="4.5"/>
+  </g>
+  <g id="leg">
+   <rect x="-25" y="116" width="18" height="92" rx="5"/>
+   <rect x="-28" y="157" width="24" height="15" rx="5"/>
+   <path d="M-6 218H-34V212Q-34 203 -25 203H-11Q-6 203 -6 208Z" fill="currentColor"/>
+  </g>
+  <g id="reader-hand"><rect x="-55" y="71" width="18" height="22" rx="4"/><path d="M-55 82H-44"/></g>
  </defs>
- <g class="layer room" data-from="3">
+
+ <g class="layer room ink" data-from="3">
   <g class="wall">
-   <rect x="-95" y="-97" width="402" height="337" rx="16" fill="#e1ebff"/>
-   <path d="M-95 221H307V222Q307 240 289 240H-77Q-95 240 -95 222Z" fill="#adc6fa"/>
+   <rect x="-126" y="-96" width="442" height="334" rx="18"/>
+   <path d="M-125 218H315"/>
   </g>
-  <g class="window">
-  <rect x="-77" y="-76" width="108" height="151" rx="3" fill="#b9dafe"/>
-  <circle cx="-49" cy="-44" r="13" fill="#ffe397"/>
-  <use href="#cloud" transform="translate(-33 -22) scale(.91)"/>
-  <use href="#cloud" transform="translate(-74 -4) scale(.6)"/>
-  <path d="M-77 75V48H-65V28H-45V46H-28V15H-7V33H9V22H31V75Z" fill="#3869ee"/>
-  <path d="M-23 -76V75M-77 -13H31M-80 75H35" stroke="white" stroke-width="5"/>
+  <g class="shelf" transform="translate(14 0)">
+   <path d="M172 -44H277M182 -44V-72H194V-44M194 -44V-78H205V-44M214 -44L207 -69L217 -72L224 -46Z"/>
+   <path d="M252 -60Q234 -61 234 -75Q248 -75 252 -60Q251 -79 268 -81Q269 -65 252 -60ZM239 -60H265L261 -44H243Z"/>
   </g>
-  <g class="shelf" transform="translate(30 -4)">
-  <path d="M158 -40H258" stroke="#244798" stroke-width="4" stroke-linecap="round"/>
-  <rect x="169" y="-68" width="8" height="26" fill="#f46263"/><rect x="177" y="-73" width="11" height="31" fill="#244798"/><rect x="188" y="-66" width="9" height="24" fill="#56c587"/>
-  <rect x="200" y="-72" width="7" height="31" transform="rotate(-13 203 -57)" fill="#3869ee"/>
-  <path d="M229 -56Q204 -77 233 -59Q236 -96 238 -60Q266 -79 242 -56" fill="#5bc88b"/>
-  <path d="M222 -57H247L243 -42H226Z" fill="white"/>
-  </g>
-  <ellipse cx="104" cy="228" rx="149" ry="7" fill="#93afe6"/>
  </g>
 
- <g class="layer focus" data-from="0" data-through="1" transform="translate(32 -2)">
-  <circle r="23" fill="#e1ebff"/>
-  <g stroke="#86a8fc" stroke-width=".58" fill="none" stroke-linecap="round">
-   <path d="M-14 -5H-21L-26 -10H-30M-14 5H-20L-26 11H-29M14 -5H21L26 -10H30M14 5H20L26 11H29M-16 0H-34M16 0H34"/>
+ <!-- Short circuit leads enter on the model slide. -->
+ <g class="layer ink focus" data-from="1" data-through="1" transform="translate(32 -2)" stroke-width=".92">
+  <g id="leads">
+   <path d="M-14 -7H-22L-27 -12H-32M-16 0H-36M-14 7H-22L-27 12H-32"/>
+   <circle cx="-32" cy="-12" r="1.6"/><circle cx="-36" r="1.6"/><circle cx="-32" cy="12" r="1.6"/>
   </g>
-  <g fill="#3564ec">
-   <circle cx="-30" cy="-10" r="1.25"/><circle cx="-29" cy="11" r="1.25"/><circle cx="-34" r="1.25"/>
-   <circle cx="30" cy="-10" r="1.25"/><circle cx="29" cy="11" r="1.25"/><circle cx="34" r="1.25"/>
+  <use href="#leads" transform="scale(-1 1)"/>
+ </g>
+ <g class="layer robot ink" data-from="2" transform="translate(32 0)">
+  <g class="legs"><use href="#leg"/><use href="#leg" transform="scale(-1 1)"/></g>
+  <use href="#arm"/><use href="#arm" transform="scale(-1 1)"/>
+  <rect x="-26" y="53" width="52" height="69" rx="9"/>
+  <use href="#head"/>
+ </g>
+ <g class="layer wiring ink" data-from="2" transform="translate(32 0)" stroke-width="2.6">
+  <path fill="none" d="M0 54V106 M0 69L-35 91L-56 71M0 69L35 91L56 71"/>
+  <circle cy="69" r="5"/><circle cy="106" r="4"/>
+  <circle cx="-35" cy="91" r="5"/><circle cx="35" cy="91" r="5"/>
+  <circle cx="-56" cy="71" r="3.5"/><circle cx="56" cy="71" r="3.5"/>
+ </g>
+ <g class="layer anatomy labels" data-from="2" data-through="2" font-size="12">
+  <path d="M14 -2H-37M26 106L-11 122H-45M78 25H122V62H118M122 44H133" stroke-width="1.6"/>
+  <text x="-55" y="2">LLM</text><text x="-75" y="126">Harness</text>
+  <g text-anchor="start" transform="translate(140 0)">
+   <text y="48" font-size="14" font-weight="740">Tools</text>
+   <g font-weight="500" transform="translate(9 0)">
+    <circle cx="-6" cy="64" r="1.6"/><circle cx="-6" cy="83" r="1.6"/><circle cx="-6" cy="102" r="1.6"/>
+    <text y="68">Read files</text>
+    <text y="87">Edit code</text>
+    <text y="106">Run tests</text>
+   </g>
   </g>
  </g>
- <g class="layer person" data-from="2"><use href="#worker"/></g>
- <g class="layer wiring" data-from="2" fill="none" stroke="#b1fff1" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4">
-   <path d="M32 52V70L-1 84L-15 64 M32 70L65 84L79 64 M32 70V96"/>
-   <circle cx="32" cy="70" r="4" fill="white"/><circle cx="-15" cy="64" r="3" fill="white"/><circle cx="79" cy="64" r="3" fill="white"/><circle cx="32" cy="96" r="3" fill="white"/>
- </g>
- <g class="layer anatomy" data-from="2" data-through="2">
-   <g stroke="#829ce1" stroke-width="1.3" fill="none" stroke-linecap="round"><path d="M60 23H99"/><path d="M101 56H139"/><path d="M-39 56H-74"/></g>
-   <g fill="#183060" font-size="12" font-weight="650"><text x="105" y="27">Read</text><text x="145" y="60">Write</text><text x="-80" y="60" text-anchor="end">Run tests</text></g>
- </g>
- <g class="layer business" data-from="4">
-  <!-- The cable runs behind the desk, from the wall panel through MCP to the monitor. -->
-  <g class="connection" fill="none" stroke="#254892" stroke-width="5" stroke-linecap="round">
-   <use href="#cable"/>
-   <use href="#cable" class="packet" stroke="#2cd8a3" stroke-width="6" stroke-dasharray="14 245"/>
+
+ <g class="layer business" data-from="5">
+  <g class="connection ink" stroke-width="4">
+   <g class="jira-link">
+    <path id="jira-cable" d="M348 62H252"/>
+    <use href="#jira-cable" class="packet"/>
+   </g>
+   <g class="github-link">
+    <path id="github-cable" d="M348 -1L252 39"/>
+    <use href="#github-cable" class="packet"/>
+   </g>
   </g>
-  <g class="directory" font-weight="660" font-size="17" fill="#13294d">
-   <rect x="348" y="-65" width="194" height="251" rx="10" fill="#16294e"/>
-   <rect x="354" y="-23" width="182" height="203" rx="6" fill="white"/>
-   <text x="365" y="-38" font-size="17" fill="white">Company tools</text>
-   <circle cx="523" cy="-45" r="3.6" fill="#69e1b5"/>
-   <g stroke="#e0e9fa" stroke-width="1.2"><path d="M364 18H526M364 58H526M364 98H526M364 138H526"/></g>
+  <g class="directory" font-weight="600" font-size="17" fill="currentColor">
+   <rect x="348" y="-65" width="194" height="251" rx="12"/>
+   <rect x="352" y="-23" width="186" height="205" rx="8" fill="white"/>
+   <text x="365" y="-38" font-weight="700" fill="white">Company tools</text>
    <g class="service github" data-tool="0" transform="translate(358 -19)">
     <rect width="174" height="35" rx="5" fill="transparent"/>
     <image href="@@github@@" x="8" y="6" width="23" height="23"/>
@@ -86,119 +118,156 @@
     <text x="40" y="24">MS Teams</text>
    </g>
   </g>
-  <g class="adapter">
-   <path d="M279 127H334" stroke="#122345" stroke-width="7" stroke-linecap="round"/>
-   <rect x="249" y="91" width="81" height="33" rx="6" fill="#2857e7"/>
-   <text x="258" y="114" fill="white" font-size="18" font-weight="750">MCP</text>
-   <circle cx="317" cy="107.5" r="4" fill="#86ffce"/>
-  </g>
  </g>
- <g class="layer workstation" data-from="3" transform="translate(24 0)">
-  <path class="legs" d="M94 129V223H102L108 129M245 129L251 223H259V129Z" fill="#244798"/>
-  <rect x="84" y="124" width="182" height="7" rx="3" fill="#122345"/>
-  <path d="M145 101H164L168 121H141Z" fill="#3869ee"/>
-  <path d="M143 113L166 107L164 101H145Z" fill="#244798"/>
-  <rect x="132" y="121" width="46" height="3" rx="1.5" fill="#244798"/>
-  <rect class="active-tool" x="90" y="15" width="128" height="94" rx="9" stroke="#2862f1" stroke-width="2.6" fill="none"/>
-  <rect x="94" y="19" width="120" height="86" rx="6" fill="#122345"/>
-  <path d="M99 24H209V89H99Z" fill="white"/>
-  <circle cx="154" cy="97" r="3" fill="#244798"/>
-  <g id="screen">
-   <rect x="99" y="24" width="110" height="65" fill="#192d58"/>
-   <svg x="106" y="30" width="20" height="19" viewBox="0 0 24 24" fill="none" stroke="#92efd4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><use href="#i-Terminal"/></svg>
-   <path d="M111 56H135 M120 64H166 M120 72H145" fill="none" stroke="#adc6ff" stroke-width="3.5" stroke-linecap="round"/>
-   <path d="M142 56H155 M173 64H195 M151 72H174" fill="none" stroke="#65dcb8" stroke-width="3.5" stroke-linecap="round"/>
+
+ <g class="layer workstation" data-from="3" transform="translate(38 0)">
+  <g class="ink">
+   <g class="desk">
+    <path d="M75 133V218H85L90 133M218 133L223 218H233V133Z"/>
+    <rect x="65" y="124" width="178" height="10" rx="4"/>
+   </g>
+   <path d="M145 103L141 124H167L163 103ZM132 123H176"/>
+   <rect x="94" y="19" width="120" height="86" rx="7" stroke-width="4"/>
+   <path d="M95 90H213M149 97H159"/>
   </g>
-  <g class="mail edit" fill="#122345">
-   <text x="107" y="43" font-weight="680" font-size="12">Code editor</text>
-   <rect x="105" y="50" width="98" height="16" rx="2" fill="#d3faeb"/>
-   <text x="108" y="61" font-size="6.6" font-family="monospace" font-weight="660">email = email.trimEnd()</text>
-   <path d="M108 75H177" stroke="#adc6ff" stroke-width="4" stroke-linecap="round"/>
+  <g id="screen" class="ink" stroke-width="4">
+   <path fill="none" d="M110 33L119 41L110 49M128 49H139M110 62H141M151 62H180M124 75H155M165 75H197"/>
   </g>
-  <g class="mail ticket" fill="#122345">
-   <image href="@@jira@@" x="107" y="31" width="14" height="14"/>
-   <text x="125" y="43" font-weight="670" font-size="12">Jira</text>
-   <text x="107" y="64" font-size="15" font-weight="730">Login failed</text>
-   <path d="M109 75H177" stroke="#adc6ff" stroke-width="4" stroke-linecap="round"/>
+  <g class="mail edit">
+   <text x="105" y="40" font-weight="680" font-size="11">Code editor</text>
+   <rect x="100" y="49" width="108" height="22" rx="3"/>
+   <text x="154" y="62.5" text-anchor="middle" font-size="7" fill="white" font-family="monospace" font-weight="600">email = email.trimEnd()</text>
   </g>
-  <g class="mail review" fill="#122345">
-   <image href="@@github@@" x="106" y="31" width="14" height="14"/>
-   <text x="124" y="42" font-weight="660" font-size="11">Pull request</text>
-   <text x="106" y="63" font-size="13.5" font-weight="710">Needs review</text>
-   <path d="M108 75H177" stroke="#ffbf52" stroke-width="4" stroke-linecap="round"/>
+  <g class="mail ticket">
+   <use href="#browser-bar"/>
+   <image href="@@jira@@" x="106" y="42" width="14" height="14"/>
+   <text x="125" y="54" font-weight="620" font-size="12">Jira<tspan class="ticket-detail" font-size="11"> · AUTH-42</tspan></text>
+   <text x="106" y="77" font-size="15" font-weight="720"><tspan class="ticket-type">Bug report</tspan><tspan class="ticket-detail">Login failed</tspan></text>
   </g>
-  <g class="test-screen" font-size="8" fill="#122345" font-weight="620">
-   <text x="109" y="40" font-weight="750">Login tests</text>
-   <text x="109" y="58">Trailing space</text><text x="109" y="74">Leading space</text>
-   <g stroke-width="2.4" stroke-linecap="round" fill="none" stroke-linejoin="round">
-    <path d="M183 55l3 3 6 -7" stroke="#047654"/>
-    <path class="passed" d="M183 71l3 3 6 -7" stroke="#047654"/>
-    <path class="failed" d="M184 68l7 7m0 -7 -7 7" stroke="#e43847"/>
+  <g class="mail review">
+   <use href="#browser-bar"/>
+   <image href="@@github@@" x="106" y="42" width="14" height="14"/>
+   <text x="124" y="53" font-weight="620" font-size="11">Pull request</text>
+   <text x="105" y="77" font-size="13.4" font-weight="710">Needs review</text>
+  </g>
+  <g class="test-screen" font-size="9" font-weight="540">
+   <text x="106" y="39" font-size="11" font-weight="740">Login tests</text>
+   <text x="106" y="58">Trailing space</text><text x="106" y="77">Leading space</text>
+   <g class="ink" stroke-width="2.6">
+    <path d="M188 54l4 4 8 -9"/>
+    <path class="passed" d="M188 73l4 4 8 -9"/>
+    <path class="failed" d="M190 69l8 8m0 -8 -8 8"/>
    </g>
   </g>
-
  </g>
 
- <g class="reading">
-   <image x="-34" y="-15" width="132" height="132" href="reading.webp"/>
- </g>
- <g class="layer book" data-from="5">
-  <g transform="translate(-52 1) rotate(-8) scale(.43)">
-   <rect width="86" height="111" rx="6" fill="#244798"/><rect y="1" width="79" height="106" rx="5" fill="white"/><rect width="82" height="100" rx="5" fill="#3869ee"/><path d="M12 0V100" stroke="#244798" stroke-width="3"/>
-   <path d="m31 44 12 12 21-24" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" fill="none"/>
-   <path d="M29 73H65" stroke="#244798" stroke-width="4" stroke-linecap="round"/>
+ <!-- The engineer faces the pull request during the handoff. -->
+ <g class="engineer ink" transform="translate(268 0)" stroke-width="3.6">
+  <!-- Shoulders, collar and neck. -->
+  <path d="M7 122V106Q7 80 37 74L49 71H80L95 75Q123 82 123 108V122Z"/>
+  <path d="M37 74C40 108 88 108 93 75M25 122V109M105 122V109" fill="none"/>
+  <path d="M49 49V71L44 73C48 95 78 97 85 73L79 71V44Z"/>
+  <path d="M54 105L47 111L54 117M68 105L75 111L68 117M63 104L59 118" fill="none" stroke-width="3"/>
+  <!-- A slight tilt and left-facing eyes direct attention to the screen. -->
+  <g transform="rotate(-8 60 33)">
+   <path d="M25 16Q25 -11 60 -11Q98 -11 98 25L91 43Q84 47 80 46C75 59 64 66 50 66C34 66 25 54 25 36Z"/>
+   <path d="M25 21C12 3 26 -18 59 -18C85 -18 103 -8 103 16Q103 33 91 40L80 35L75 16Q61 15 50 5Q44 17 25 21Z" fill="currentColor"/>
+   <path d="M80 31C89 21 98 29 94 38Q91 46 81 45"/>
+   <g stroke-width="3.2">
+    <circle cx="30" cy="33" r="11"/>
+    <circle cx="60" cy="33" r="12"/>
+    <path d="M41 32Q44 29 48 32M72 30L81 28M44 40L41 46H46M48 54Q55 56 60 51" fill="none"/>
+    <path d="M27 33V36M56 33V36" stroke-width="4.3"/>
+   </g>
   </g>
-  <g id="badge" transform="translate(73 -4) rotate(9) scale(.65)"><rect width="56" height="67" rx="5" fill="#eaf1ff" stroke="#9bb5ed" stroke-width="1.5"/><rect x="19" y="5" width="18" height="4" rx="2" fill="#b6c7ef"/><circle cx="28" cy="26" r="9" fill="#122345"/><path d="M12 48A16 13 0 0 1 44 48Z" fill="#3869ee"/><path d="M17 56H39" stroke="#ef9d9e" stroke-width="3"/></g>
  </g>
 
-
-  <g id="brain-mount" transform="translate(32 -2)">
-  <g id="brain-size">
-   <path d="M0 -9C-2 -15 -9 -14 -10 -9C-15 -9 -18 -3 -15 1C-18 6 -14 11 -10 10C-7 14 -2 14 0 10C4 15 10 13 11 9C16 9 18 3 15 0C18 -5 14 -10 10 -9C9 -14 2 -15 0 -9Z" fill="#ff8176" stroke="#fff" stroke-width="1.25" stroke-linejoin="round"/>
-   <path d="M0 -9V10M-10 -9Q-11 -4 -7 -4M-15 1Q-9 -1 -9 4M-6 7Q-6 3 0 3M5 -8Q5 -4 0 -3M15 0Q8 -1 9 -5M11 9Q13 4 7 4M-5 -9Q-3 -6 -5 -4" fill="none" stroke="#a12c40" stroke-width="1.05" stroke-linecap="round"/>
+ <g class="reading ink" transform="translate(32 0)">
+  <rect x="-51" y="61" width="102" height="47" rx="12"/>
+  <rect x="-26" y="53" width="52" height="69" rx="9"/>
+  <use href="#head"/>
+  <path d="M-42 60V51Q-23 48 0 61Q23 48 42 51V60"/>
+  <path d="M0 69Q-22 56 -47 58V102Q-21 102 0 114Q21 102 47 102V58Q22 56 0 69V114"/>
+  <path fill="none" d="M13 84L20 91L33 76"/>
+  <use href="#reader-hand"/><use href="#reader-hand" transform="scale(-1 1)"/>
+ </g>
+ <g class="layer book ink" data-from="6">
+  <g transform="translate(-59 0) rotate(-8)">
+   <rect width="40" height="49" rx="5"/><path d="M9 0V41M0 44Q0 40 5 40H40M16 20L22 26L33 13"/>
+  </g>
+  <g id="badge" transform="translate(79 -6) rotate(8)">
+   <rect width="37" height="48" rx="5"/><path d="M14 7H23M8 40Q8 31 18.5 31Q29 31 29 40Z"/>
+   <circle cx="18.5" cy="20" r="6"/>
   </g>
  </g>
- <!-- Callouts use the same coordinate system as the worker and desk. -->
+
+ <!-- The side table appears as the camera pulls back from the call. -->
+ <g class="layer phone-table ink" data-from="5" transform="translate(-65 184)">
+  <path d="M-45 7V34H-39L-37 7M37 7L39 34H45V7"/>
+  <rect x="-50" width="100" height="7" rx="3"/>
+ </g>
+ <g class="layer telephone ink" data-from="4" transform="translate(-65 163)" stroke-width="3">
+  <g id="phone-icon">
+   <path d="M-29 -6V-10C-29 -25 29 -25 29 -10V-6Q29 -3 26 -3H17Q14 -3 14 -6V-10Q0 -13 -14 -10V-6Q-14 -3 -17 -3H-26Q-29 -3 -29 -6Z"/>
+   <path d="M-10 -4H10L23 10V18Q23 21 20 21H-20Q-23 21 -23 18V10Z"/>
+   <circle cy="8" r="6"/>
+  </g>
+ </g>
+ <g class="layer conversation" transform="translate(-65 163)">
+  <g class="ink" stroke-width="1.2">
+   <path d="M-72 -62H21Q27 -62 27 -56V-40Q27 -34 21 -34H-22L-19 -26L-32 -34H-72Q-78 -34 -78 -40V-56Q-78 -62 -72 -62Z"/>
+   <path d="M-28 34H18L24 26L26 34H72Q78 34 78 40V56Q78 62 72 62H-28Q-34 62 -34 56V40Q-34 34 -28 34Z" fill="currentColor"/>
+   <path d="M-36 -16L-41 -20M-38 -8H-45M36 -16L41 -20M38 -8H45" stroke-width="2.4"/>
+  </g>
+  <g font-size="7.6" font-weight="520" letter-spacing="-.15">
+   <text x="-70" y="-51" font-size="6.2" font-weight="740"></text>
+   <text x="-70" y="-40.5"></text>
+   <text x="-26" y="45" fill="white" font-size="6.2" font-weight="740"></text>
+   <text x="-26" y="55.5" fill="white"></text>
+  </g>
+ </g>
+ <g class="brain-mount" transform="translate(32 -2)"><g id="brain-size"><use href="#brain"/></g></g>
  <g class="labels">
-  <g class="layer" data-from="0" data-through="1" font-size="3.1">
-   <path d="M32 11V16" stroke-width=".34"/>
-   <text x="32" y="19.8">Large language model (LLM)</text>
-  </g>
-  <g class="layer" data-from="2" data-through="2" font-size="12">
-   <path d="M19 -2H-35M32 96L-6 125H-48M79 64L104 96H125" stroke-width="1.25"/>
-   <text x="-55" y="2">LLM</text>
-   <text x="-79" y="129">Harness</text>
-   <text x="146" y="100">Tools</text>
+  <g class="layer" data-from="1" data-through="1" font-size="3.65" font-weight="530">
+   <text x="32" y="24">Large language model (LLM)</text>
   </g>
   <g class="office-captions">
-   <g class="layer" data-from="3" data-part="model" data-pin="34 -35">
-    <path d="M32 -13L42 -49V-60"/>
-    <text x="42" y="-65">LLM</text>
+   <g class="layer" data-from="3" data-part="model" data-pin="32 -44">
+    <path d="M32 -24V-54"/>
+    <text x="32" y="-64">LLM</text>
    </g>
-   <g class="layer" data-from="3" data-part="harness" data-pin="-18 101">
-    <path d="M32 96L-10 115H-30"/>
-    <text x="-76" y="121">Harness</text>
+   <g class="layer" data-from="3" data-part="harness" data-pin="-29 124">
+    <path d="M26 106L-12 126H-25"/>
+    <text x="-70" y="132">Harness</text>
    </g>
-   <g class="layer" data-from="3" data-part="tools" data-pin="194 -4">
-    <path d="M220 19V3"/>
-    <text x="220" y="-2">Tools</text>
+   <g class="layer" data-from="3" data-part="tools" data-pin="-80 66">
+    <path d="M-55 63H-68"/>
+    <text x="-94" y="69">Tools</text>
    </g>
-   <g class="layer" data-from="3" data-part="sandbox" data-pin="186 195">
-    <path d="M200 198V223"/>
-    <text x="200" y="173">Execution</text>
-    <text x="200" y="193">environment</text>
+   <g class="layer terminal-label" data-from="3" data-through="3">
+    <path d="M192 14V3"/>
+    <text x="192" y="-5">Terminal</text>
    </g>
-   <g class="layer" data-from="4" data-part="mcp" data-pin="300 157">
-    <path d="M299 132V203H322"/>
-    <text x="384" y="209">MCP servers</text>
+   <g class="layer" data-from="3" data-part="sandbox" data-pin="95 -85">
+    <g class="room-title">
+     <rect x="13" y="-100" width="164" height="8" fill="white"/>
+     <text x="95" y="-90">Agent workspace</text>
+    </g>
    </g>
-   <g class="layer" data-from="5" data-part="guidance" data-pin="-55 -17">
-    <path d="M-34 0L-81 -45H-91"/>
-    <text x="-119" y="-48">Context</text>
+   <g class="layer" data-from="4" data-part="surface" data-pin="-99 162">
+    <text x="-65" y="211">Surface</text>
    </g>
-   <g class="layer" data-from="5" data-part="badge" data-pin="95 -26">
-    <path d="M89 -4L111 -31"/>
-    <text x="119" y="-36">Permissions</text>
+   <g class="layer" data-from="5" data-part="mcp" data-pin="300 35">
+    <text x="300" y="33">MCP</text>
+    <text x="300" y="52">servers</text>
+   </g>
+   <g class="layer" data-from="6" data-part="guidance" data-pin="-55 -30">
+    <path d="M-43 -11L-69 -38V-46"/>
+    <text x="-69" y="-56">Context</text>
+   </g>
+   <g class="layer" data-from="6" data-part="badge" data-pin="99 -31">
+    <path d="M99 -10L117 -36V-46"/>
+    <text x="117" y="-56">Permissions</text>
    </g>
   </g>
  </g>
